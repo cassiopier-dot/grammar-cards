@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff7a45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="외우기">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>현준이 외우기 카드</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{--bg:#fff7ec;--ink:#2b2a33;--mute:#7a7685;--card:#ffffff;--line:#ecdfcc;--pri:#ff7a45;--pri-d:#e2602d;--ok:#2fb36b;--no:#e8504f;--sel:#2b2a33}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+h1,h2,.jua{font-family:"Jua",system-ui,sans-serif;font-weight:400}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+header h1{font-size:26px;margin:6px 0 2px}
+header p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}
+.tile b{display:block;font-family:"Jua",system-ui,sans-serif;font-size:28px;font-weight:400;line-height:1.1}
+.tile span{font-size:12px;color:var(--mute)}
+.tile.due b{color:var(--no)}.tile.new b{color:#3b82f6}.tile.ok b{color:var(--ok)}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.box h3{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
+.fc{display:flex;align-items:flex-end;gap:6px;height:74px}
+.fc div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mute)}
+.fc i{display:block;width:100%;background:#ffb08a;border-radius:6px 6px 0 0;min-height:2px}
+.fc em{font-style:normal;font-size:11px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:8px 10px;font-size:14px;line-height:1.25;text-align:left;cursor:pointer;min-height:44px;font-family:inherit}
+.chip b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.chip.on{background:var(--sel);border-color:var(--sel);color:#fff}
+.chip.on b{color:#ffd9c7}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.row label,.row select{font-size:14px}
+.row select{padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:#fff;min-height:36px}
+.btn{border:0;border-radius:16px;padding:14px 18px;font-size:17px;font-family:"Jua",system-ui,sans-serif;cursor:pointer;min-height:52px}
+.btn.pri{background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--pri-d)}
+.btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pri-d)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.big{width:100%}
+.small{font-size:13px;color:var(--mute)}
+.bar{height:10px;background:#f1e5d2;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top button{border:0;background:none;color:var(--mute);font-size:15px;padding:10px 4px;cursor:pointer}
+.scene{perspective:1200px;margin:14px 0 12px}
+.card{display:grid;transition:transform .45s;transform-style:preserve-3d;cursor:pointer;min-height:320px}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;background:#fff;border:2px solid var(--line);border-radius:24px;padding:22px 20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:0 8px 0 #f0e3cf}
+.back{transform:rotateY(180deg);background:#fffdf6;justify-content:flex-start}
+.tags{display:flex;gap:6px;align-items:center}
+.tag{background:#ffe9dc;color:var(--pri-d);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+.tag.n{background:#dbeafe;color:#1d4ed8}.tag.r{background:#fee2e2;color:#b91c1c}
+.q{font-family:"Jua",system-ui,sans-serif;font-size:27px;line-height:1.4;text-align:center;margin:10px 0;white-space:pre-line;word-break:keep-all}
+.hint{text-align:center;color:var(--mute);font-size:13px}
+.a{font-size:19px;line-height:1.6;white-space:pre-line;word-break:keep-all}
+.ex{background:#eef7ff;border-radius:14px;padding:12px 14px;margin-top:2px}
+.ex .en{font-family:"Jua",system-ui,sans-serif;font-size:21px;line-height:1.4;white-space:pre-line}
+.ex .ko{font-size:15px;color:var(--mute);margin-top:4px;white-space:pre-line}
+.spk{border:0;background:#dcecff;border-radius:10px;padding:6px 10px;margin-left:6px;font-size:14px;cursor:pointer}
+.rate{display:grid;grid-template-columns:1fr 1fr;gap:10px;visibility:hidden}
+.rate.show{visibility:visible}
+.rb{border:0;border-radius:16px;padding:10px 8px;color:#fff;cursor:pointer;min-height:62px;font-family:"Jua",system-ui,sans-serif;font-size:17px;line-height:1.2}
+.rb small{display:block;font-family:system-ui,sans-serif;font-size:12px;opacity:.9;margin-top:3px}
+.rb:active{transform:translateY(2px)}
+.rb.r0{background:#e8504f;box-shadow:0 4px 0 #bb3938}
+.rb.r1{background:#f59e0b;box-shadow:0 4px 0 #c27c07}
+.rb.r2{background:#2fb36b;box-shadow:0 4px 0 #1f8a50}
+.rb.r3{background:#3b82f6;box-shadow:0 4px 0 #2563c9}
+.done{text-align:center;padding:30px 10px}
+.done h2{font-size:30px;margin:10px 0}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+.decks{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;margin:0 0 4px}
+.deck{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:15px;cursor:pointer;min-height:42px;font-family:inherit;color:var(--ink)}
+.deck.on{background:var(--sel);color:#fff;border-color:var(--sel)}
+.deck i{font-style:normal;background:var(--no);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;margin-left:6px}
+.banner{background:#e8f5ff;border:2px solid #bfe0ff;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.banner button{border:0;background:#3b82f6;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;min-height:36px}
+details.box summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px}
+details.box[open] summary{margin-bottom:10px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f textarea,.f input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.f textarea{min-height:64px;resize:vertical}
+.mine{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+.mine span{flex:1;white-space:pre-line;word-break:keep-all}
+.mine button{border:0;background:#fee2e2;color:#b91c1c;border-radius:10px;padding:6px 10px;cursor:pointer;min-height:34px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home">
+  <header>
+    <h1>📚 현준이 외우기 카드</h1>
+    <p>틀린 카드는 더 자주, 잘 아는 카드는 더 늦게 다시 나와요. 새 카드가 추가돼도 외운 기록은 그대로예요.</p>
+  </header>
+
+  <div class="decks" id="decks"></div>
+  <div class="banner hide" id="banner"><span id="bannerTx"></span><button id="bannerBtn">확인</button></div>
+
+  <div class="tiles">
+    <div class="tile due"><b id="tDue">0</b><span>오늘 복습</span></div>
+    <div class="tile new"><b id="tNew">0</b><span>새 카드</span></div>
+    <div class="tile ok"><b id="tOk">0</b><span>외운 카드</span></div>
+  </div>
+  <button class="btn pri big" id="startBtn">공부 시작</button>
+  <p class="small" id="homeMsg" style="text-align:center;min-height:18px;margin:8px 0"></p>
+
+  <div class="box"><h3>📅 앞으로 7일 복습할 카드 수</h3><div class="fc" id="fc"></div></div>
+
+  <div class="row"><button class="btn ghost" id="allBtn" style="min-height:40px;padding:8px 14px;font-size:15px">전체 선택</button><span class="small" id="selInfo"></span></div>
+  <div class="chips" id="chips"></div>
+  <div class="row"><label class="small">하루 새 카드 <select id="optLimit"><option>5</option><option>10</option><option>20</option><option>30</option><option>999</option></select> 장</label></div>
+
+  <details class="box" id="addBox">
+    <summary>➕ 내 카드 만들기</summary>
+    <div class="f">
+      <textarea id="nq" placeholder="앞면 (질문)  예) 'happy' 는 무슨 뜻?"></textarea>
+      <textarea id="na" placeholder="뒷면 (정답)  예) 행복한"></textarea>
+      <input id="nen" placeholder="영어 예문 (없어도 돼요)">
+      <input id="nko" placeholder="예문 뜻 (없어도 돼요)">
+      <button class="btn pri" id="addBtn" style="min-height:46px;font-size:16px">카드 추가</button>
+      <div class="small" id="addMsg"></div>
+    </div>
+    <div id="mineList"></div>
+  </details>
+
+  <details class="box small" style="line-height:1.6">
+    <summary>🧠 어떻게 다시 나오나요?</summary>
+    새 카드 → 10분 → 1일 → 3일 → 7일 → 14일 → 30일 뒤에 다시 나와요.<br>
+    <b>😵 몰라요</b> 1분 뒤 처음부터 · <b>😅 어려워요</b> 같은 간격 · <b>🙂 알아요</b> 한 칸 뒤로 · <b>😎 쉬워요</b> 두 칸 뒤로.<br>
+    하루에 조금씩, 매일 하는 게 제일 좋아요!
+  </details>
+
+  <details class="box small">
+    <summary>💾 기록 백업 / 복원</summary>
+    <div class="f">
+      <div>폰을 바꾸거나 브라우저 기록을 지우기 전에 백업해 두세요.</div>
+      <button class="btn ghost" id="bkMake" style="min-height:44px;font-size:15px">백업 만들기 (복사)</button>
+      <textarea id="bk" placeholder="여기에 백업 글을 붙여 넣고 '복원'을 누르세요"></textarea>
+      <button class="btn ghost" id="bkRestore" style="min-height:44px;font-size:15px">복원하기</button>
+      <div id="bkMsg"></div>
+      <button class="btn ghost" id="resetBtn" style="min-height:36px;padding:6px 12px;font-size:13px">진행 기록 지우기</button>
+    </div>
+  </details>
+  <p class="small" id="ver" style="text-align:center"></p>
+</section>
+
+<section id="study" class="hide">
+  <div class="top"><button id="homeBtn">← 처음으로</button><span class="small" id="count"></span></div>
+  <div class="bar"><i id="barI"></i></div>
+  <div class="scene"><div class="card" id="card" role="button" tabindex="0" aria-label="카드 뒤집기">
+    <div class="face front"><div class="tags"><span class="tag" id="tagF"></span><span class="tag" id="stF"></span></div><div class="q" id="q"></div><div class="hint">👆 눌러서 정답 보기</div></div>
+    <div class="face back"><div class="tags"><span class="tag" id="tagB"></span></div><div class="a" id="a"></div><div class="ex" id="ex"><div class="en"></div><div class="ko"></div></div></div>
+  </div></div>
+  <div class="rate" id="rate">
+    <button class="rb r0" data-r="0">😵 몰라요<small id="p0"></small></button>
+    <button class="rb r1" data-r="1">😅 어려워요<small id="p1"></small></button>
+    <button class="rb r2" data-r="2">🙂 알아요<small id="p2"></small></button>
+    <button class="rb r3" data-r="3">😎 쉬워요<small id="p3"></small></button>
+  </div>
+</section>
+
+<section id="done" class="hide done">
+  <div style="font-size:64px">🎉</div>
+  <h2>오늘 카드 끝!</h2>
+  <p id="doneTxt" class="small" style="font-size:16px;line-height:1.6;white-space:pre-line"></p>
+  <button class="btn pri big" id="moreBtn" style="margin-top:12px">새 카드 10장 더 하기</button>
+  <button class="btn ghost big" id="backBtn" style="margin-top:10px">처음으로</button>
+</section>
+
+</div>
+<script>
+// ===== 간격 반복 (망각 곡선 사다리) =====
+const LADDER=[1,10,1440,4320,10080,20160,43200]; // 분: 1분,10분,1일,3일,7일,14일,30일
+const GRAD=4, MIN=60000, DAY=86400000;
+const KEY="hj-memo-v3", OLD="hj-grammar-b2-v2";
+
+// ===== 저장소 (카드 기록은 '덱id:카드id' 로 저장 → 카드가 추가돼도 기록 유지) =====
+let store={cards:{},my:[],day:"",newDone:0,bonus:0,limit:10,known:{},deck:"g2"};
+try{
+  const o=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(o&&o.cards)store=Object.assign(store,o);
+  else{ // v2 기록 이어받기
+    const p=JSON.parse(localStorage.getItem(OLD)||"null");
+    if(p&&p.cards){for(const k in p.cards)store.cards["g2:"+k]=p.cards[k];
+      ["day","newDone","bonus","limit"].forEach(f=>{if(p[f]!==undefined)store[f]=p[f]})}
+  }
+}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+const dayKey=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+function rollDay(){if(store.day!==dayKey()){store.day=dayKey();store.newDone=0;store.bonus=0;save()}}
+const startOfToday=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const nextS=(st,r)=>{const s=st?st.s:0;return r===0?0:r===1?s:r===2?Math.min(6,s+1):Math.min(6,s+2)};
+const fmt=m=>m<60?m+"분 뒤":m<1440?Math.round(m/60)+"시간 뒤":m<43200?Math.round(m/1440)+"일 뒤":"한 달 뒤";
+const limit=()=>store.limit+store.bonus;
+const room=()=>D().id==="my"?9999:Math.max(0,limit()-store.newDone); // 내 카드는 하루 제한 없음
+
+// ===== 덱 불러오기 =====
+let DECKS=[],ALL=[],selUnits={};
+const $=id=>document.getElementById(id);
+function myDeck(){return{id:"my",title:"내 카드",emoji:"✏️",units:{"1":{title:"내가 만든 카드",tag:"내 카드"}},cards:store.my.map(c=>Object.assign({u:1},c))}}
+function prep(){
+  ALL=DECKS.concat([myDeck()]);
+  for(const d of ALL)for(const c of d.cards){c.d=d.id;c.k=d.id+":"+c.id}
+}
+async function load(){
+  try{
+    const idx=await (await fetch("decks/index.json",{cache:"no-cache"})).json();
+    DECKS=[];
+    for(const e of idx.decks){DECKS.push(await (await fetch(e.file,{cache:"no-cache"})).json())}
+  }catch(err){DECKS=[];$("homeMsg").textContent="카드를 불러오지 못했어요. 인터넷을 확인하고 새로고침 해 주세요."}
+  prep();
+  if(!ALL.find(d=>d.id===store.deck))store.deck=ALL[0].id;
+  renderHome();
+}
+const D=()=>ALL.find(d=>d.id===store.deck)||ALL[0];
+const sel=id=>{if(!selUnits[id]){const d=ALL.find(x=>x.id===id);selUnits[id]=new Set(Object.keys(d.units).map(Number))}return selUnits[id]};
+const inSel=c=>sel(c.d).has(+c.u);
+const tagOf=c=>{const d=ALL.find(x=>x.id===c.d);return (d.units[c.u]||{}).tag||d.title};
+
+function counts(list){
+  const now=Date.now();let due=0,nw=0,ok=0;
+  for(const c of list){const st=store.cards[c.k];
+    if(!st)nw++;else{if(st.due<=now)due++;if(st.s>=GRAD)ok++}}
+  return{due,nw,ok};
+}
+function show(n){["home","study","done"].forEach(s=>$(s).classList.toggle("hide",s!==n));window.scrollTo(0,0)}
+
+// ===== 홈 화면 =====
+function renderHome(){
+  rollDay();
+  if(!ALL.length)return;
+  const d=D();
+  // 덱 탭
+  const dk=$("decks");dk.innerHTML="";
+  for(const x of ALL){
+    const b=document.createElement("button");b.type="button";b.className="deck"+(x.id===d.id?" on":"");
+    b.textContent=x.emoji+" "+x.title;
+    const n=counts(x.cards).due;if(n){const i=document.createElement("i");i.textContent=n;b.append(i)}
+    b.onclick=()=>{store.deck=x.id;save();renderHome()};dk.append(b);
+  }
+  // 새 카드 추가 알림 (기록은 그대로)
+  const ids=d.cards.map(c=>c.id),kn=store.known[d.id];
+  if(!kn){store.known[d.id]=ids;save();$("banner").classList.add("hide")}
+  else{
+    const add=ids.filter(i=>!kn.includes(i));
+    $("banner").classList.toggle("hide",!add.length);
+    $("bannerTx").textContent="🆕 새 카드 "+add.length+"장이 추가됐어요! 외운 기록은 그대로예요.";
+  }
+  const list=d.cards.filter(inSel),k=counts(list),all=counts(d.cards);
+  const newAvail=Math.min(k.nw,room());
+  $("tDue").textContent=k.due;$("tNew").textContent=newAvail;$("tOk").textContent=all.ok+"/"+d.cards.length;
+  $("optLimit").value=String(store.limit);
+  // 유닛 칩
+  const box=$("chips");box.innerHTML="";
+  const S=sel(d.id);
+  for(const u of Object.keys(d.units)){
+    const cl=d.cards.filter(c=>c.u==u),m=counts(cl);
+    const b=document.createElement("button");b.type="button";b.className="chip"+(S.has(+u)?" on":"");
+    const t=document.createElement("span");t.textContent=d.units[u].tag;
+    const s=document.createElement("b");s.textContent="외움 "+m.ok+" / "+cl.length;
+    b.append(t,s);
+    b.onclick=()=>{const n=+u;S.has(n)?S.delete(n):S.add(n);renderHome()};
+    box.append(b);
+  }
+  $("selInfo").textContent="선택한 카드 "+list.length+"장";
+  $("allBtn").textContent=S.size===Object.keys(d.units).length?"전체 해제":"전체 선택";
+  // 7일 예보
+  const t0=startOfToday(),buck=[0,0,0,0,0,0,0];
+  for(const c of list){const st=store.cards[c.k];if(!st)continue;const x=Math.max(0,Math.floor((st.due-t0)/DAY));if(x<7)buck[x]++}
+  const mx=Math.max(1,...buck),names=["오늘","내일"];
+  const fc=$("fc");fc.innerHTML="";
+  buck.forEach((n,i)=>{const w=document.createElement("div");const e=document.createElement("em");e.textContent=n;
+    const bar=document.createElement("i");bar.style.height=Math.round(n/mx*46)+"px";
+    const l=document.createElement("span");l.textContent=names[i]||(i+"일 뒤");w.append(e,bar,l);fc.append(w)});
+  $("homeMsg").textContent=!d.cards.length?"아직 카드가 없어요. 아래 '내 카드 만들기'로 추가해 보세요!":((k.due+newAvail)?"":"지금 공부할 카드가 없어요. 😎 잘했어요!");
+  // 내 카드 목록
+  const ml=$("mineList");ml.innerHTML="";
+  store.my.forEach(c=>{const r=document.createElement("div");r.className="mine";
+    const s=document.createElement("span");s.textContent=c.q.replace(/\n/g," ")+"  →  "+c.a.replace(/\n/g," ");
+    const x=document.createElement("button");x.type="button";x.textContent="삭제";
+    x.onclick=()=>{if(x.dataset.s){store.my=store.my.filter(m=>m.id!==c.id);delete store.cards["my:"+c.id];save();prep();renderHome()}else{x.dataset.s=1;x.textContent="한 번 더"}};
+    r.append(s,x);ml.append(r)});
+  const total=ALL.reduce((a,x)=>a+x.cards.length,0);
+  $("ver").textContent="전체 카드 "+total+"장";
+}
+
+// ===== 공부 =====
+let queue=[],total=0,doneCount=0,flipped=false,cur=null,flipDelay=0;
+function buildQueue(){
+  const now=Date.now(),list=D().cards.filter(inSel);
+  const due=list.filter(c=>store.cards[c.k]&&store.cards[c.k].due<=now).sort((a,b)=>store.cards[a.k].due-store.cards[b.k].due);
+  const nw=list.filter(c=>!store.cards[c.k]).slice(0,room());
+  return due.concat(nw);
+}
+function start(){
+  rollDay();queue=buildQueue();
+  if(!queue.length){renderHome();return}
+  total=queue.length;doneCount=0;show("study");next();
+}
+function next(){
+  if(!queue.length){finish();return}
+  cur=queue[0];flipped=false;
+  $("card").classList.remove("flipped");$("rate").classList.remove("show");
+  const st=store.cards[cur.k],dl=flipDelay;flipDelay=0;
+  setTimeout(()=>{
+    $("tagF").textContent=$("tagB").textContent=tagOf(cur);
+    const sF=$("stF");sF.textContent=st?(st.s===0?"다시 도전":"복습"):"새 카드";sF.className="tag "+(st?"r":"n");
+    $("q").textContent=cur.q;$("a").textContent=cur.a;
+    const ex=$("ex");ex.style.display=cur.en?"":"none";
+    ex.querySelector(".en").textContent=cur.en||"";ex.querySelector(".ko").textContent=cur.ko||"";
+    if(cur.en)addSpk(ex.querySelector(".en"));
+    for(let r=0;r<4;r++)$("p"+r).textContent=fmt(LADDER[nextS(st,r)]);
+  },dl);
+  $("count").textContent="남은 카드 "+queue.length+"장";
+  $("barI").style.width=(doneCount/total*100)+"%";
+}
+function addSpk(el){
+  if(!("speechSynthesis" in window))return;
+  const b=document.createElement("button");b.type="button";b.className="spk";b.textContent="🔊";b.setAttribute("aria-label","예문 듣기");
+  b.onclick=e=>{e.stopPropagation();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cur.en.replace(/\(.*?\)/g,"").replace(/[✕○]/g,"").replace(/\//g,"."));u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}catch(_){}};
+  el.append(b);
+}
+function flip(){flipped=!flipped;$("card").classList.toggle("flipped",flipped);$("rate").classList.toggle("show",flipped)}
+function rate(r){
+  if(!flipped)return;
+  const c=queue.shift(),old=store.cards[c.k];
+  if(!old&&c.d!=="my")store.newDone++;
+  const s=nextS(old,r);
+  store.cards[c.k]={s,due:Date.now()+LADDER[s]*MIN,l:(old?old.l:0)+((r===0&&old&&old.s>=2)?1:0)};
+  save();
+  if(LADDER[s]<1440)queue.splice(s===0?Math.min(3,queue.length):queue.length,0,c);
+  else doneCount++;
+  flipDelay=300;
+  $("card").classList.remove("flipped");$("rate").classList.remove("show");flipped=false;
+  next();
+}
+function finish(){
+  show("done");
+  const d=D(),all=counts(d.cards),list=d.cards.filter(inSel);
+  const left=list.filter(c=>!store.cards[c.k]).length;
+  const soon=list.map(c=>store.cards[c.k]).filter(st=>st&&st.due>Date.now()).sort((a,b)=>a.due-b.due)[0];
+  let t="외운 카드 "+all.ok+" / "+d.cards.length+"\n";
+  if(soon){const m=Math.max(1,Math.round((soon.due-Date.now())/MIN));t+="다음 복습: "+(m<60?m+"분":m<1440?Math.round(m/60)+"시간":Math.round(m/1440)+"일")+" 뒤\n"}
+  t+="내일 또 오면 잊어버리기 전에 복습할 수 있어요!";
+  $("doneTxt").textContent=t;
+  $("moreBtn").classList.toggle("hide",left===0);
+}
+
+// ===== 이벤트 =====
+$("card").onclick=flip;
+$("card").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}};
+document.querySelectorAll(".rb").forEach(b=>b.onclick=()=>rate(+b.dataset.r));
+document.addEventListener("keydown",e=>{if($("study").classList.contains("hide"))return;if(["1","2","3","4"].includes(e.key))rate(+e.key-1)});
+$("startBtn").onclick=start;
+$("moreBtn").onclick=()=>{store.bonus+=10;save();start()};
+$("homeBtn").onclick=()=>{renderHome();show("home")};
+$("backBtn").onclick=()=>{renderHome();show("home")};
+$("allBtn").onclick=()=>{const d=D(),n=Object.keys(d.units).length;selUnits[d.id]=sel(d.id).size===n?new Set():new Set(Object.keys(d.units).map(Number));renderHome()};
+$("optLimit").onchange=e=>{store.limit=+e.target.value;save();renderHome()};
+$("bannerBtn").onclick=()=>{const d=D();store.known[d.id]=d.cards.map(c=>c.id);save();renderHome()};
+$("addBtn").onclick=()=>{
+  const q=$("nq").value.trim(),a=$("na").value.trim();
+  if(!q||!a){$("addMsg").textContent="앞면과 뒷면을 꼭 써 주세요.";return}
+  store.my.push({id:"m"+Date.now().toString(36),q,a,en:$("nen").value.trim(),ko:$("nko").value.trim()});
+  save();prep();["nq","na","nen","nko"].forEach(i=>$(i).value="");
+  store.deck="my";store.known.my=store.my.map(c=>c.id);save();
+  $("addMsg").textContent="✅ 추가했어요! 이제 '내 카드' 탭에서 공부할 수 있어요.";renderHome();
+};
+$("bkMake").onclick=async()=>{
+  const txt=JSON.stringify({v:3,cards:store.cards,my:store.my,limit:store.limit});
+  $("bk").value=txt;let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+  $("bkMsg").textContent=ok?"✅ 복사했어요. 메모장 등에 붙여 넣어 보관하세요.":"아래 글을 직접 길게 눌러 복사해 보관하세요.";
+};
+$("bkRestore").onclick=()=>{
+  try{
+    const o=JSON.parse($("bk").value);if(!o||!o.cards)throw 0;
+    store.cards=o.cards;store.my=Array.isArray(o.my)?o.my:[];if(o.limit)store.limit=o.limit;save();prep();renderHome();
+    $("bkMsg").textContent="✅ 복원했어요.";
+  }catch(e){$("bkMsg").textContent="백업 글이 올바르지 않아요. 처음부터 끝까지 그대로 붙여 넣어 주세요."}
+};
+$("resetBtn").onclick=()=>{
+  const b=$("resetBtn");
+  if(b.dataset.sure){store=Object.assign(store,{cards:{},day:dayKey(),newDone:0,bonus:0});save();delete b.dataset.sure;b.textContent="진행 기록 지우기";renderHome()}
+  else{b.dataset.sure=1;b.textContent="정말 지울까요? 한 번 더 누르세요"}
+};
+load();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+</script>
+</body>
+</html>
