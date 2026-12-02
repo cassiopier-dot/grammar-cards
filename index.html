@@ -117,6 +117,15 @@ details.box[open] summary{margin-bottom:10px}
 .rq .me{color:#bb3938}.rq .rt{color:#1f8a50}
 .key{font-family:"Jua",system-ui,sans-serif;font-size:24px;line-height:1.4;background:#fff3c4;border-radius:14px;padding:12px 14px;word-break:keep-all}
 .fb .a.detail{font-size:15px;color:var(--mute)}
+.fin{border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0;background:#fff}
+.fin h3{margin:0 0 8px;font-size:17px}
+.fin .fu{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.fin .fu:first-of-type{border-top:0}
+.fin .fu button{min-height:40px;padding:6px 12px;font-size:15px}
+.fin .fu button:disabled{opacity:.45}
+.blank{display:inline-block;min-width:64px;border-bottom:4px solid var(--pri);text-align:center;color:var(--pri-d)}
+.fnin{width:100%;border:3px solid var(--line);border-radius:16px;padding:14px;font-size:22px;font-family:inherit;text-align:center;background:#fff;color:var(--ink);margin-bottom:10px}
+.fnrow{display:flex;gap:10px}.fnrow .btn{flex:1}
 .opt.need{animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(47,179,107,.35)}}
 @media (prefers-reduced-motion:reduce){.opt.need{animation:none}}
@@ -141,6 +150,7 @@ details.box[open] summary{margin-bottom:10px}
   </div>
   <button class="btn pri big" id="startBtn">공부 시작</button>
   <button class="btn ghost big" id="examBtn" style="margin-top:8px">📝 시험 보기 (앞뒤로 이동·마지막에 채점)</button>
+  <div class="fin" id="finBox"></div>
   <p class="small" id="homeMsg" style="text-align:center;min-height:18px;margin:8px 0"></p>
 
   <div class="box"><h3>📅 앞으로 7일 복습할 카드 수</h3><div class="fc" id="fc"></div></div>
@@ -225,6 +235,25 @@ details.box[open] summary{margin-bottom:10px}
   <button class="btn ghost big" id="exHome" style="margin-top:10px">처음으로</button>
 </section>
 
+<section id="fin" class="hide">
+  <div class="top"><button id="fnQuit">← 나가기</button><span class="small" id="fnCount"></span></div>
+  <div class="bar"><i id="fnBar"></i></div>
+  <div class="mcard"><div class="tags"><span class="tag n" id="fnMode">🏁 최종 정리</span><span class="tag" id="fnTag"></span></div><div class="q" id="fnQ"></div><div class="small" id="fnT" style="padding-bottom:10px"></div></div>
+  <div id="fnTyped"><input class="fnin" id="fnInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="빈칸에 들어갈 말">
+    <div class="fnrow"><button class="btn ghost" id="fnHint">💡 힌트</button><button class="btn pri" id="fnOk">확인</button></div><p class="small" id="fnHintTx" style="text-align:center;min-height:20px"></p></div>
+  <div class="opts hide" id="fnOpts"></div>
+  <div class="fb hide" id="fnFb"><div class="fbh" id="fnHead"></div><div class="key" id="fnKey"></div><div class="a detail" id="fnA"></div></div>
+  <button class="btn pri big hide" id="fnNext">다음 ▶</button>
+</section>
+
+<section id="finRes" class="hide done">
+  <div style="font-size:64px">🏁</div>
+  <h2 id="fnTitle">최종 정리 끝!</h2>
+  <p id="fnResTx" class="small" style="font-size:16px;line-height:1.6;white-space:pre-line"></p>
+  <button class="btn pri big" id="fnAgain" style="margin-top:12px">한 번 더 하기</button>
+  <button class="btn ghost big" id="fnHome" style="margin-top:10px">처음으로</button>
+</section>
+
 <section id="done" class="hide done">
   <div style="font-size:64px">🎉</div>
   <h2>오늘 카드 끝!</h2>
@@ -291,7 +320,7 @@ function counts(list){
     if(!st)nw++;else{if(st.due<=now)due++;if(st.s>=GRAD)ok++}}
   return{due,nw,ok};
 }
-function show(n){["home","study","done","exam","examRes"].forEach(s=>$(s).classList.toggle("hide",s!==n));window.scrollTo(0,0)}
+function show(n){["home","study","done","exam","examRes","fin","finRes"].forEach(s=>$(s).classList.toggle("hide",s!==n));window.scrollTo(0,0)}
 
 // ===== 홈 화면 =====
 function renderHome(){
@@ -341,6 +370,7 @@ function renderHome(){
     const bar=document.createElement("i");bar.style.height=Math.round(n/mx*46)+"px";
     const l=document.createElement("span");l.textContent=names[i]||(i+"일 뒤");w.append(e,bar,l);fc.append(w)});
   $("homeMsg").textContent=!d.cards.length?"아직 카드가 없어요. 아래 '내 카드 만들기'로 추가해 보세요!":((k.due+newAvail)?"":"지금 공부할 카드가 없어요. 😎 잘했어요!");
+  renderFinBox();
   // 내 카드 목록
   const ml=$("mineList");ml.innerHTML="";
   store.my.forEach(c=>{const r=document.createElement("div");r.className="mine";
@@ -533,6 +563,98 @@ function retryWrong(){
   ex={items,i:0,warn:0};show("exam");renderExam();
 }
 
+
+// ===== 🏁 최종 정리 (빈칸 넣기) : 한 유닛을 다 외우면 열려요 =====
+let fn={mode:"fill",items:[],i:0,first:0,unit:0,cur:null,done:0,total:0,hinted:0};
+const unitMastered=(d,u)=>{const cl=d.cards.filter(c=>c.u==u);return cl.length>0&&cl.every(c=>store.cards[c.k]&&store.cards[c.k].s>=GRAD)};
+const normA=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/[\s.,!?~'"·]/g,"");
+function renderFinBox(){
+  const d=D(),box=$("finBox");box.innerHTML="";
+  const us=Object.keys(d.units).filter(u=>d.cards.some(c=>+c.u===+u&&(c.f||c.w)));
+  if(!us.length){box.classList.add("hide");return}
+  box.classList.remove("hide");
+  const h=document.createElement("h3");h.textContent="🏁 최종 정리 (빈칸 · 뜻 쓰기)";box.append(h);
+  const p=document.createElement("p");p.className="small";p.style.margin="0 0 6px";p.textContent="한 유닛을 다 외우면 열려요!";box.append(p);
+  for(const u of us){
+    const cl=d.cards.filter(c=>c.u==u),ok=cl.filter(c=>store.cards[c.k]&&store.cards[c.k].s>=GRAD).length,open=ok===cl.length;
+    const r=document.createElement("div");r.className="fu";
+    const t=document.createElement("span");t.textContent=d.units[u].tag+(open?"":"  ("+ok+"/"+cl.length+")");
+    const bw=document.createElement("span");bw.style.cssText="display:flex;gap:6px";
+    const mk=(txt,mode,has)=>{if(!has)return;const b=document.createElement("button");b.type="button";b.className="btn "+(open?"pri":"ghost");b.textContent=open?txt:"🔒";b.disabled=!open;b.onclick=()=>startFin(+u,mode);bw.append(b)};
+    mk("빈칸","fill",cl.some(c=>c.f));mk("뜻 쓰기","def",cl.some(c=>c.w));
+    r.append(t,bw);box.append(r);
+  }
+}
+const gF=c=>fn.mode==="def"?c.w:c.f;
+function startFin(u,mode){
+  const d=D();fn.mode=mode||fn.mode||"fill";
+  fn.unit=u;fn.items=shuffle(d.cards.filter(c=>+c.u===u&&gF(c)).slice());
+  d.cards.forEach(c=>delete c.fw);fn.first=0;fn.done=0;fn.total=fn.items.length;fn.hinted=0;
+  show("fin");nextFin();
+}
+function nextFin(){
+  $("fnFb").classList.add("hide");$("fnNext").classList.add("hide");$("fnHintTx").textContent="";$("fnInput").value="";
+  if(!fn.items.length){finishFin();return}
+  const c=fn.cur=fn.items[0],f=gF(c);fn.ans=false;fn.hint=false;
+  $("fnTag").textContent=tagOf(c);$("fnMode").textContent=fn.mode==="def"?"✍️ 뜻 쓰기":"🏁 빈칸 넣기";$("fnInput").placeholder=fn.mode==="def"?"뜻을 직접 써 보세요":"빈칸에 들어갈 말";
+  $("fnQ").innerHTML="";
+  f.q.split("( ___ )").forEach((p,i,a)=>{$("fnQ").append(document.createTextNode(p));if(i<a.length-1){const b=document.createElement("span");b.className="blank";b.textContent="　?　";$("fnQ").append(b)}});
+  $("fnT").textContent=f.t?"👉 "+f.t:"";
+  $("fnCount").textContent="남은 문제 "+fn.items.length+"개";$("fnBar").style.width=(fn.done/fn.total*100)+"%";
+  const typed=!f.c;
+  $("fnTyped").classList.toggle("hide",!typed);$("fnOpts").classList.toggle("hide",typed);
+  if(typed){$("fnInput").disabled=false;$("fnOk").disabled=false;$("fnHint").disabled=false;setTimeout(()=>{try{$("fnInput").focus()}catch(e){}},50)}
+  else{
+    const o=$("fnOpts");o.innerHTML="";
+    shuffle([{t:f.a,ok:1}].concat(f.c.map(t=>({t,ok:0})))).forEach((x,i)=>{
+      const b=document.createElement("button");b.type="button";b.className="opt";
+      const n=document.createElement("span");n.className="no";n.textContent=(i+1);b.append(n,document.createTextNode(" "+x.t));
+      b.onclick=()=>answerFin(x.ok,b);o.append(b)});
+  }
+}
+function answerFin(ok,btn){
+  if(fn.ans)return;fn.ans=true;
+  const c=fn.cur,f=gF(c);
+  const o=[...$("fnOpts").children];
+  if(!$("fnOpts").classList.contains("hide")){o.forEach(b=>{b.disabled=true;if(b.textContent.slice(2).trim()===f.a.trim())b.classList.add("right");else if(b===btn)b.classList.add("wrong")})}
+  else{$("fnInput").disabled=true;$("fnOk").disabled=true;$("fnHint").disabled=true}
+  const h=$("fnHead");
+  const full=f.q.replace("( ___ )",f.a.split(" / ").length>1?f.a:f.a);
+  $("fnKey").textContent=fn.mode==="def"?"모범 답: "+f.a:(f.c||/[가-힣]/.test(f.a)?"정답: "+f.a:"정답: "+f.a+"  →  "+f.q.replace("( ___ )",f.a));
+  $("fnA").textContent=fn.mode==="def"?(ok?"":"꼭 들어갈 낱말을 넣어 다시 써 봐요 ✏️"):(c.h||"");
+  $("fnFb").classList.remove("hide");
+  fn.items.shift();
+  if(ok){
+    if(!c.fw)fn.first++; fn.done++;h.textContent=fn.hint?"⭕ 정답! (힌트 썼어요)":"⭕ 정답!";h.className="fbh good";
+  }else{
+    c.fw=1;
+    const old=store.cards[c.k];store.cards[c.k]={s:0,due:Date.now()+LADDER[0]*MIN,l:(old?old.l:0)+1};save(); // 틀린 카드는 다시 외우기 목록으로
+    fn.items.splice(Math.min(2,fn.items.length),0,c);
+    h.textContent="❌ 아쉬워요! 정답을 읽고 '다음'을 눌러요 (조금 뒤 다시 나와요)";h.className="fbh bad";
+  }
+  const nx=$("fnNext");nx.textContent=fn.items.length?"다음 ▶":"끝내기 ▶";nx.classList.remove("hide");
+  $("fnCount").textContent="남은 문제 "+fn.items.length+"개";$("fnBar").style.width=(fn.done/fn.total*100)+"%";
+  nx.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function checkFin(){
+  if(fn.ans||!fn.cur)return;const f=gF(fn.cur),v=normA($("fnInput").value);
+  if(!v){$("fnHintTx").textContent="먼저 빈칸에 들어갈 말을 써 보세요 ✏️";return}
+  if(fn.mode==="def"){const t=$("fnInput").value.toLowerCase();answerFin(f.k.every(g=>g.some(w=>t.includes(w.toLowerCase()))),null);return}
+  const okList=[f.a].concat(f.alt||[]).map(normA);
+  answerFin(okList.includes(v),null);
+}
+function hintFin(){
+  const f=fn.cur&&gF(fn.cur);if(!f||fn.ans||f.c)return;
+  fn.hint=true;const a=f.a;if(fn.mode==="def"){$("fnHintTx").textContent="💡 꼭 들어갈 낱말이 "+f.k.length+"개 있어요. 처음 힌트: '"+f.k[0][0]+"'";return}
+  $("fnHintTx").textContent="💡 첫 글자는 '"+a[0]+"' · 모두 "+a.replace(/ /g,"").length+"글자";
+}
+function finishFin(){
+  const d=D(),n=fn.total,u=d.units[fn.unit].tag+(fn.mode==="def"?" · 뜻 쓰기":" · 빈칸 넣기");
+  $("fnTitle").textContent=fn.first===n?"🎉 한 번에 다 맞췄어요!":"최종 정리 끝!";
+  $("fnResTx").textContent=u+"\n처음에 바로 맞힌 문제 "+fn.first+" / "+n+"\n"+(fn.first===n?"완벽해요! 이 유닛은 이제 진짜 내 것 😎":"틀린 문제는 오늘 복습에 다시 나와요. 한 번 더 해 볼까요?");
+  show("finRes");
+}
+
 // ===== 이벤트 =====
 $("card").onclick=flip;
 $("card").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}};
@@ -548,6 +670,10 @@ document.addEventListener("keydown",e=>{
   if(mc){if(n>=0)pick(n);else if((e.key==="Enter"||e.key===" ")&&answered){e.preventDefault();next()}return}
   if(n>=0)rate(n);
 });
+$("fnOk").onclick=checkFin;$("fnHint").onclick=hintFin;$("fnNext").onclick=nextFin;
+$("fnInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();checkFin()}};
+$("fnQuit").onclick=()=>{renderHome();show("home")};
+$("fnHome").onclick=()=>{renderHome();show("home")};$("fnAgain").onclick=()=>startFin(fn.unit,fn.mode);
 $("startBtn").onclick=start;
 $("mNext").onclick=next;
 $("examBtn").onclick=startExam;$("exNext").onclick=examNext;$("exPrev").onclick=examPrev;
