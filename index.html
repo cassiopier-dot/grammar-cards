@@ -91,6 +91,17 @@ details.box[open] summary{margin-bottom:10px}
 .mine{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:14px}
 .mine span{flex:1;white-space:pre-line;word-break:keep-all}
 .mine button{border:0;background:#fee2e2;color:#b91c1c;border-radius:10px;padding:6px 10px;cursor:pointer;min-height:34px}
+.mcard{background:#fff;border:2px solid var(--line);border-radius:24px;padding:18px 18px 8px;box-shadow:0 8px 0 #f0e3cf;margin:14px 0 12px}
+.opts{display:grid;gap:10px;margin-bottom:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px;font-size:17px;line-height:1.4;min-height:58px;cursor:pointer;color:var(--ink);font-family:inherit;word-break:keep-all}
+.opt .no{font-family:"Jua",system-ui,sans-serif;color:var(--pri-d)}
+.opt:active{transform:translateY(2px)}
+.opt:disabled{cursor:default;transform:none}
+.opt.right{background:#dcfce7;border-color:var(--ok)}
+.opt.wrong{background:#fee2e2;border-color:var(--no)}
+.fb{background:#fffdf6;border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+.fbh{font-family:"Jua",system-ui,sans-serif;font-size:19px}.fbh.good{color:#1f8a50}.fbh.bad{color:#bb3938}
+.fb .a{font-size:17px}
 </style>
 </head>
 <body>
@@ -118,6 +129,8 @@ details.box[open] summary{margin-bottom:10px}
   <div class="row"><button class="btn ghost" id="allBtn" style="min-height:40px;padding:8px 14px;font-size:15px">전체 선택</button><span class="small" id="selInfo"></span></div>
   <div class="chips" id="chips"></div>
   <div class="row"><label class="small">하루 새 카드 <select id="optLimit"><option>5</option><option>10</option><option>20</option><option>30</option><option>999</option></select> 장</label></div>
+
+  <div class="row"><label class="small">문제 방식 <select id="optMode"><option value="mc">객관식 (보기 4개)</option><option value="flip">카드 뒤집기 (직접 떠올리기)</option></select></label></div>
 
   <details class="box" id="addBox">
     <summary>➕ 내 카드 만들기</summary>
@@ -156,6 +169,7 @@ details.box[open] summary{margin-bottom:10px}
 <section id="study" class="hide">
   <div class="top"><button id="homeBtn">← 처음으로</button><span class="small" id="count"></span></div>
   <div class="bar"><i id="barI"></i></div>
+  <div id="flipWrap">
   <div class="scene"><div class="card" id="card" role="button" tabindex="0" aria-label="카드 뒤집기">
     <div class="face front"><div class="tags"><span class="tag" id="tagF"></span><span class="tag" id="stF"></span></div><div class="q" id="q"></div><div class="hint">👆 눌러서 정답 보기</div></div>
     <div class="face back"><div class="tags"><span class="tag" id="tagB"></span></div><div class="a" id="a"></div><div class="ex" id="ex"><div class="en"></div><div class="ko"></div></div></div>
@@ -165,6 +179,13 @@ details.box[open] summary{margin-bottom:10px}
     <button class="rb r1" data-r="1">😅 어려워요<small id="p1"></small></button>
     <button class="rb r2" data-r="2">🙂 알아요<small id="p2"></small></button>
     <button class="rb r3" data-r="3">😎 쉬워요<small id="p3"></small></button>
+  </div>
+  </div>
+  <div id="mcWrap" class="hide">
+    <div class="mcard"><div class="tags"><span class="tag" id="mTag"></span><span class="tag" id="mSt"></span></div><div class="q" id="mQ"></div></div>
+    <div class="opts" id="mChoices"></div>
+    <div class="fb hide" id="mFb"><div class="fbh" id="mHead"></div><div class="a" id="mA"></div><div class="ex" id="mEx"><div class="en"></div><div class="ko"></div></div></div>
+    <button class="btn pri big hide" id="mNext">다음 카드 ▶</button>
   </div>
 </section>
 
@@ -184,7 +205,7 @@ const GRAD=4, MIN=60000, DAY=86400000;
 const KEY="hj-memo-v3", OLD="hj-grammar-b2-v2";
 
 // ===== 저장소 (카드 기록은 '덱id:카드id' 로 저장 → 카드가 추가돼도 기록 유지) =====
-let store={cards:{},my:[],day:"",newDone:0,bonus:0,limit:10,known:{},deck:"g2"};
+let store={cards:{},my:[],day:"",newDone:0,bonus:0,limit:10,known:{},deck:"g2",mode:"mc"};
 try{
   const o=JSON.parse(localStorage.getItem(KEY)||"null");
   if(o&&o.cards)store=Object.assign(store,o);
@@ -260,7 +281,7 @@ function renderHome(){
   const list=d.cards.filter(inSel),k=counts(list),all=counts(d.cards);
   const newAvail=Math.min(k.nw,room());
   $("tDue").textContent=k.due;$("tNew").textContent=newAvail;$("tOk").textContent=all.ok+"/"+d.cards.length;
-  $("optLimit").value=String(store.limit);
+  $("optLimit").value=String(store.limit);$("optMode").value=store.mode||"mc";
   // 유닛 칩
   const box=$("chips");box.innerHTML="";
   const S=sel(d.id);
@@ -308,20 +329,51 @@ function start(){
   if(!queue.length){renderHome();return}
   total=queue.length;doneCount=0;show("study");next();
 }
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const firstLine=t=>String(t).split("\n")[0].trim();
+const correctOf=c=>(c.o&&c.o.length>=2)?c.o[0]:firstLine(c.a);
+function makeChoices(c){ // 객관식 보기: 카드에 o(정답 먼저+오답 3개)가 있으면 사용, 없으면 다른 카드 답에서 자동 생성
+  let opts;
+  if(c.o&&c.o.length>=2)opts=c.o.slice(0,4);
+  else{
+    const right=firstLine(c.a),seen=new Set([right]),pool=[];
+    for(const d of ALL)for(const x of d.cards){if(x.k===c.k)continue;const t=correctOf(x);if(t.length>40||seen.has(t))continue;seen.add(t);pool.push(t)}
+    if(pool.length<3)return null;
+    shuffle(pool);opts=[right].concat(pool.slice(0,3));
+  }
+  return shuffle(opts.map((t,i)=>({t,ok:i===0})));
+}
+let mc=null,answered=false;
+function setEx(box,c){
+  box.style.display=c.en?"":"none";
+  box.querySelector(".en").textContent=c.en||"";box.querySelector(".ko").textContent=c.ko||"";
+  if(c.en)addSpk(box.querySelector(".en"));
+}
 function next(){
   if(!queue.length){finish();return}
-  cur=queue[0];flipped=false;
-  $("card").classList.remove("flipped");$("rate").classList.remove("show");
-  const st=store.cards[cur.k],dl=flipDelay;flipDelay=0;
-  setTimeout(()=>{
-    $("tagF").textContent=$("tagB").textContent=tagOf(cur);
-    const sF=$("stF");sF.textContent=st?(st.s===0?"다시 도전":"복습"):"새 카드";sF.className="tag "+(st?"r":"n");
-    $("q").textContent=cur.q;$("a").textContent=cur.a;
-    const ex=$("ex");ex.style.display=cur.en?"":"none";
-    ex.querySelector(".en").textContent=cur.en||"";ex.querySelector(".ko").textContent=cur.ko||"";
-    if(cur.en)addSpk(ex.querySelector(".en"));
-    for(let r=0;r<4;r++)$("p"+r).textContent=fmt(LADDER[nextS(st,r)]);
-  },dl);
+  cur=queue[0];flipped=false;answered=false;
+  const st=store.cards[cur.k],stTxt=st?(st.s===0?"다시 도전":"복습"):"새 카드",stCls="tag "+(st?"r":"n");
+  mc=store.mode==="flip"?null:makeChoices(cur);
+  $("mcWrap").classList.toggle("hide",!mc);$("flipWrap").classList.toggle("hide",!!mc);
+  if(mc){
+    $("mTag").textContent=tagOf(cur);const m=$("mSt");m.textContent=stTxt;m.className=stCls;
+    $("mQ").textContent=cur.q;
+    const box=$("mChoices");box.innerHTML="";
+    mc.forEach((o,i)=>{const b=document.createElement("button");b.type="button";b.className="opt";
+      const n=document.createElement("span");n.className="no";n.textContent=["①","②","③","④"][i];
+      const t=document.createElement("span");t.textContent=o.t;b.append(n,t);b.onclick=()=>pick(i);box.append(b)});
+    $("mFb").classList.add("hide");$("mNext").classList.add("hide");
+  }else{
+    $("card").classList.remove("flipped");$("rate").classList.remove("show");
+    const dl=flipDelay;flipDelay=0;
+    setTimeout(()=>{
+      $("tagF").textContent=$("tagB").textContent=tagOf(cur);
+      const sF=$("stF");sF.textContent=stTxt;sF.className=stCls;
+      $("q").textContent=cur.q;$("a").textContent=cur.a;setEx($("ex"),cur);
+      for(let r=0;r<4;r++)$("p"+r).textContent=fmt(LADDER[nextS(st,r)]);
+    },dl);
+  }
+  flipDelay=0;
   $("count").textContent="남은 카드 "+queue.length+"장";
   $("barI").style.width=(doneCount/total*100)+"%";
 }
@@ -332,8 +384,7 @@ function addSpk(el){
   el.append(b);
 }
 function flip(){flipped=!flipped;$("card").classList.toggle("flipped",flipped);$("rate").classList.toggle("show",flipped)}
-function rate(r){
-  if(!flipped)return;
+function applyRating(r){ // 기록 저장 + 오늘 한 번 더 나올 카드는 줄에 다시 끼워 넣기
   const c=queue.shift(),old=store.cards[c.k];
   if(!old&&c.d!=="my")store.newDone++;
   const s=nextS(old,r);
@@ -341,9 +392,25 @@ function rate(r){
   save();
   if(LADDER[s]<1440)queue.splice(s===0?Math.min(3,queue.length):queue.length,0,c);
   else doneCount++;
-  flipDelay=300;
+  return s;
+}
+function rate(r){
+  if(!flipped)return;
+  applyRating(r);flipDelay=300;
   $("card").classList.remove("flipped");$("rate").classList.remove("show");flipped=false;
   next();
+}
+function pick(i){ // 객관식: 정답이면 '알아요', 오답이면 '몰라요' 로 자동 기록
+  if(answered||!mc)return;answered=true;
+  const ok=mc[i].ok;
+  [...$("mChoices").children].forEach((b,j)=>{b.disabled=true;if(mc[j].ok)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
+  const s=applyRating(ok?2:0),when=s===0?"조금 뒤에":fmt(LADDER[s]);
+  const h=$("mHead");h.textContent=ok?"⭕ 정답! "+when+" 다시 나와요":"❌ 아쉬워요! 초록색이 정답이에요. "+when+" 다시 나와요";h.className="fbh "+(ok?"good":"bad");
+  $("mA").textContent=cur.a;setEx($("mEx"),cur);
+  $("mFb").classList.remove("hide");
+  const nx=$("mNext");nx.textContent=queue.length?"다음 카드 ▶":"끝내기 ▶";nx.classList.remove("hide");
+  $("count").textContent="남은 카드 "+queue.length+"장";$("barI").style.width=(doneCount/total*100)+"%";
+  nx.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 function finish(){
   show("done");
@@ -361,8 +428,15 @@ function finish(){
 $("card").onclick=flip;
 $("card").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}};
 document.querySelectorAll(".rb").forEach(b=>b.onclick=()=>rate(+b.dataset.r));
-document.addEventListener("keydown",e=>{if($("study").classList.contains("hide"))return;if(["1","2","3","4"].includes(e.key))rate(+e.key-1)});
+document.addEventListener("keydown",e=>{
+  if($("study").classList.contains("hide"))return;
+  const n=["1","2","3","4"].indexOf(e.key);
+  if(mc){if(n>=0)pick(n);else if((e.key==="Enter"||e.key===" ")&&answered){e.preventDefault();next()}return}
+  if(n>=0)rate(n);
+});
 $("startBtn").onclick=start;
+$("mNext").onclick=next;
+$("optMode").onchange=e=>{store.mode=e.target.value;save()};
 $("moreBtn").onclick=()=>{store.bonus+=10;save();start()};
 $("homeBtn").onclick=()=>{renderHome();show("home")};
 $("backBtn").onclick=()=>{renderHome();show("home")};
