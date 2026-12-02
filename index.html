@@ -104,6 +104,17 @@ details.box[open] summary{margin-bottom:10px}
 .fb .a{font-size:17px}
 .top button:disabled{opacity:.35;cursor:default}
 #prevBtn{color:var(--pri-d);font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nav button{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:13px;cursor:pointer;color:var(--ink)}
+.nav button.a1{background:#dbeafe;border-color:#93c5fd}
+.nav button.cur{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel)}
+.opt.sel{background:#dbeafe;border-color:#3b82f6}
+.exbtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:6px}
+.exbtns .btn:disabled{opacity:.4}
+.score{font-family:"Jua",system-ui,sans-serif;font-size:48px;margin:6px 0}
+.rq{border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:#fff5f5;text-align:left;border-color:#fca5a5;font-size:15px;line-height:1.5;white-space:pre-line;word-break:keep-all}
+.rq b{display:block;margin-bottom:4px}
+.rq .me{color:#bb3938}.rq .rt{color:#1f8a50}
 </style>
 </head>
 <body>
@@ -124,6 +135,7 @@ details.box[open] summary{margin-bottom:10px}
     <div class="tile ok"><b id="tOk">0</b><span>외운 카드</span></div>
   </div>
   <button class="btn pri big" id="startBtn">공부 시작</button>
+  <button class="btn ghost big" id="examBtn" style="margin-top:8px">📝 시험 보기 (앞뒤로 이동·마지막에 채점)</button>
   <p class="small" id="homeMsg" style="text-align:center;min-height:18px;margin:8px 0"></p>
 
   <div class="box"><h3>📅 앞으로 7일 복습할 카드 수</h3><div class="fc" id="fc"></div></div>
@@ -132,6 +144,7 @@ details.box[open] summary{margin-bottom:10px}
   <div class="chips" id="chips"></div>
   <div class="row"><label class="small">하루 새 카드 <select id="optLimit"><option>5</option><option>10</option><option>20</option><option>30</option><option>999</option></select> 장</label></div>
 
+  <div class="row"><label class="small">시험 문제 수 <select id="optExam"><option>10</option><option>20</option><option>30</option></select></label></div>
   <div class="row"><label class="small">문제 방식 <select id="optMode"><option value="mc">객관식 (보기 4개)</option><option value="flip">카드 뒤집기 (직접 떠올리기)</option></select></label></div>
 
   <details class="box" id="addBox">
@@ -189,6 +202,22 @@ details.box[open] summary{margin-bottom:10px}
     <div class="fb hide" id="mFb"><div class="fbh" id="mHead"></div><div class="a" id="mA"></div><div class="ex" id="mEx"><div class="en"></div><div class="ko"></div></div></div>
     <button class="btn pri big hide" id="mNext">다음 카드 ▶</button>
   </div>
+</section>
+
+<section id="exam" class="hide">
+  <div class="top"><button id="exQuit">← 나가기</button><span class="small" id="exCount"></span><button id="exSubmitTop" style="color:var(--pri-d);font-weight:600">제출</button></div>
+  <div class="bar"><i id="exBar"></i></div>
+  <div class="nav" id="exNav"></div>
+  <div class="mcard"><div class="tags"><span class="tag n">📝 시험</span><span class="tag" id="exTag"></span></div><div class="q" id="exQ"></div></div>
+  <div class="opts" id="exOpts"></div>
+  <div class="exbtns"><button class="btn ghost" id="exPrev">◀ 이전</button><button class="btn pri" id="exNext">다음 ▶</button></div>
+</section>
+
+<section id="examRes" class="hide">
+  <div style="text-align:center"><div style="font-size:56px">📝</div><div class="score" id="exScore"></div><p id="exMsg" class="small" style="font-size:16px"></p></div>
+  <div id="exWrong"></div>
+  <button class="btn pri big" id="exRetry" style="margin-top:12px">틀린 문제만 다시 시험</button>
+  <button class="btn ghost big" id="exHome" style="margin-top:10px">처음으로</button>
 </section>
 
 <section id="done" class="hide done">
@@ -257,7 +286,7 @@ function counts(list){
     if(!st)nw++;else{if(st.due<=now)due++;if(st.s>=GRAD)ok++}}
   return{due,nw,ok};
 }
-function show(n){["home","study","done"].forEach(s=>$(s).classList.toggle("hide",s!==n));window.scrollTo(0,0)}
+function show(n){["home","study","done","exam","examRes"].forEach(s=>$(s).classList.toggle("hide",s!==n));window.scrollTo(0,0)}
 
 // ===== 홈 화면 =====
 function renderHome(){
@@ -433,11 +462,73 @@ function finish(){
   $("moreBtn").classList.toggle("hide",left===0);
 }
 
+// ===== 시험 모드 =====
+let ex=null;
+function startExam(){
+  const d=D(),n=+$("optExam").value,items=[];
+  for(const c of shuffle(d.cards.filter(inSel).slice())){if(items.length>=n)break;const o=makeChoices(c);if(o)items.push({c,o,pick:-1})}
+  if(!items.length){$("homeMsg").textContent="시험 볼 카드가 없어요. 유닛을 선택해 주세요.";return}
+  ex={items,i:0,warn:0};show("exam");renderExam();
+}
+function renderExam(){
+  const it=ex.items[ex.i],N=ex.items.length,done=ex.items.filter(x=>x.pick>=0).length;
+  $("exCount").textContent=(ex.i+1)+" / "+N+"  (푼 문제 "+done+")";
+  $("exBar").style.width=(done/N*100)+"%";
+  $("exTag").textContent=tagOf(it.c);$("exQ").textContent=it.c.q;
+  const nv=$("exNav");nv.innerHTML="";
+  ex.items.forEach((x,j)=>{const b=document.createElement("button");b.type="button";b.textContent=j+1;
+    b.className=(x.pick>=0?"a1 ":"")+(j===ex.i?"cur":"");b.onclick=()=>{ex.i=j;ex.warn=0;renderExam()};nv.append(b)});
+  const box=$("exOpts");box.innerHTML="";
+  it.o.forEach((o,k)=>{const b=document.createElement("button");b.type="button";b.className="opt"+(it.pick===k?" sel":"");
+    const n=document.createElement("span");n.className="no";n.textContent=["①","②","③","④"][k];
+    const t=document.createElement("span");t.textContent=o.t;b.append(n,t);
+    b.onclick=()=>{it.pick=k;ex.warn=0;renderExam()};box.append(b)});
+  $("exPrev").disabled=ex.i===0;
+  const last=ex.i===N-1,un=N-done;
+  $("exNext").textContent=!last?"다음 ▶":(ex.warn?"안 푼 문제 "+un+"개! 한 번 더 누르면 제출":"✅ 제출하기");
+  $("exSubmitTop").textContent=ex.warn?"정말 제출?":"제출";
+  window.scrollTo(0,0);
+}
+function examNext(){if(ex.i<ex.items.length-1){ex.i++;ex.warn=0;renderExam()}else submitExam()}
+function examPrev(){if(ex.i>0){ex.i--;ex.warn=0;renderExam()}}
+function submitExam(){
+  const N=ex.items.length,un=ex.items.filter(x=>x.pick<0).length;
+  if(un&&!ex.warn){ex.warn=1;renderExam();return}
+  let score=0;const wrong=[],now=Date.now();
+  for(const it of ex.items){
+    if(it.pick>=0&&it.o[it.pick].ok)score++;
+    else{wrong.push(it);const old=store.cards[it.c.k]; // 틀린 카드는 복습 처음 단계로
+      store.cards[it.c.k]={s:0,due:now+LADDER[0]*MIN,l:(old?old.l:0)+((old&&old.s>=2)?1:0)}}
+  }
+  save();
+  $("exScore").textContent=score+" / "+N;
+  const pct=Math.round(score/N*100);
+  $("exMsg").textContent=(pct===100?"🎉 만점! 대단해요!":pct>=80?"👍 아주 잘했어요!":pct>=50?"🙂 좋아요! 틀린 문제를 확인해요.":"💪 괜찮아요! 틀린 문제를 다시 봐요.")+(wrong.length?"\n틀린 문제는 오늘 복습에 자동으로 들어가요.":"");
+  $("exMsg").style.whiteSpace="pre-line";
+  const w=$("exWrong");w.innerHTML="";
+  wrong.forEach(it=>{const r=document.createElement("div");r.className="rq";
+    const q=document.createElement("b");q.textContent=it.c.q.replace(/\n/g," ");
+    const me=document.createElement("div");me.className="me";me.textContent="내 답: "+(it.pick>=0?it.o[it.pick].t:"(안 풀었어요)");
+    const rt=document.createElement("div");rt.className="rt";rt.textContent="정답: "+it.o.find(o=>o.ok).t;
+    const ex2=document.createElement("div");ex2.className="small";ex2.textContent=it.c.a;
+    r.append(q,me,rt,ex2);w.append(r)});
+  $("exRetry").classList.toggle("hide",!wrong.length);
+  ex.wrong=wrong;show("examRes");
+}
+function retryWrong(){
+  const items=ex.wrong.map(it=>({c:it.c,o:makeChoices(it.c)||it.o,pick:-1}));
+  ex={items,i:0,warn:0};show("exam");renderExam();
+}
+
 // ===== 이벤트 =====
 $("card").onclick=flip;
 $("card").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}};
 document.querySelectorAll(".rb").forEach(b=>b.onclick=()=>rate(+b.dataset.r));
 document.addEventListener("keydown",e=>{
+  if(!$("exam").classList.contains("hide")){
+    const k=["1","2","3","4"].indexOf(e.key);
+    if(k>=0){ex.items[ex.i].pick=k;ex.warn=0;renderExam()}else if(e.key==="ArrowRight")examNext();else if(e.key==="ArrowLeft")examPrev();
+    return}
   if($("study").classList.contains("hide"))return;
   if(e.key==="ArrowLeft"){undo();return}
   const n=["1","2","3","4"].indexOf(e.key);
@@ -446,6 +537,10 @@ document.addEventListener("keydown",e=>{
 });
 $("startBtn").onclick=start;
 $("mNext").onclick=next;
+$("examBtn").onclick=startExam;$("exNext").onclick=examNext;$("exPrev").onclick=examPrev;
+$("exSubmitTop").onclick=submitExam;$("exRetry").onclick=retryWrong;
+$("exQuit").onclick=()=>{if($("exQuit").dataset.s){delete $("exQuit").dataset.s;$("exQuit").textContent="← 나가기";renderHome();show("home")}else{$("exQuit").dataset.s=1;$("exQuit").textContent="정말 나갈까요?";setTimeout(()=>{if($("exQuit").dataset.s){delete $("exQuit").dataset.s;$("exQuit").textContent="← 나가기"}},3000)}};
+$("exHome").onclick=()=>{renderHome();show("home")};
 $("prevBtn").onclick=undo;
 $("optMode").onchange=e=>{store.mode=e.target.value;save()};
 $("moreBtn").onclick=()=>{store.bonus+=10;save();start()};
