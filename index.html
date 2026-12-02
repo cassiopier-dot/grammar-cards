@@ -115,6 +115,11 @@ details.box[open] summary{margin-bottom:10px}
 .rq{border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:#fff5f5;text-align:left;border-color:#fca5a5;font-size:15px;line-height:1.5;white-space:pre-line;word-break:keep-all}
 .rq b{display:block;margin-bottom:4px}
 .rq .me{color:#bb3938}.rq .rt{color:#1f8a50}
+.key{font-family:"Jua",system-ui,sans-serif;font-size:24px;line-height:1.4;background:#fff3c4;border-radius:14px;padding:12px 14px;word-break:keep-all}
+.fb .a.detail{font-size:15px;color:var(--mute)}
+.opt.need{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(47,179,107,.35)}}
+@media (prefers-reduced-motion:reduce){.opt.need{animation:none}}
 </style>
 </head>
 <body>
@@ -199,7 +204,7 @@ details.box[open] summary{margin-bottom:10px}
   <div id="mcWrap" class="hide">
     <div class="mcard"><div class="tags"><span class="tag" id="mTag"></span><span class="tag" id="mSt"></span></div><div class="q" id="mQ"></div></div>
     <div class="opts" id="mChoices"></div>
-    <div class="fb hide" id="mFb"><div class="fbh" id="mHead"></div><div class="a" id="mA"></div><div class="ex" id="mEx"><div class="en"></div><div class="ko"></div></div></div>
+    <div class="fb hide" id="mFb"><div class="fbh" id="mHead"></div><div class="key" id="mKey"></div><div class="a detail" id="mA"></div><div class="ex" id="mEx"><div class="en"></div><div class="ko"></div></div></div>
     <button class="btn pri big hide" id="mNext">다음 카드 ▶</button>
   </div>
 </section>
@@ -440,15 +445,23 @@ function undo(){ // 방금 한 답을 취소하고 그 카드를 다시 풀기
 }
 function pick(i){ // 객관식: 정답이면 '알아요', 오답이면 '몰라요' 로 자동 기록
   if(answered||!mc)return;answered=true;
-  const ok=mc[i].ok;
-  [...$("mChoices").children].forEach((b,j)=>{b.disabled=true;if(mc[j].ok)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
-  const s=applyRating(ok?2:0);$("prevBtn").disabled=false;const when=s===0?"조금 뒤에":fmt(LADDER[s]);
-  const h=$("mHead");h.textContent=ok?"⭕ 정답! "+when+" 다시 나와요":"❌ 아쉬워요! 초록색이 정답이에요. "+when+" 다시 나와요";h.className="fbh "+(ok?"good":"bad");
+  const ok=mc[i].ok,btns=[...$("mChoices").children],ri=mc.findIndex(o=>o.ok);
+  btns.forEach((b,j)=>{b.disabled=true;if(mc[j].ok)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
+  const s=applyRating(ok?2:0);$("prevBtn").disabled=false;
+  const when=s===0?"조금 뒤에":fmt(LADDER[s]);
+  const h=$("mHead");
+  $("mKey").textContent=cur.h||firstLine(cur.a);
   $("mA").textContent=cur.a;setEx($("mEx"),cur);
   $("mFb").classList.remove("hide");
-  const nx=$("mNext");nx.textContent=queue.length?"다음 카드 ▶":"끝내기 ▶";nx.classList.remove("hide");
+  const nx=$("mNext");nx.textContent=queue.length?"다음 카드 ▶":"끝내기 ▶";
   $("count").textContent="남은 카드 "+queue.length+"장";$("barI").style.width=(doneCount/total*100)+"%";
-  nx.scrollIntoView({block:"nearest",behavior:"smooth"});
+  if(ok){h.textContent="⭕ 정답! "+when+" 다시 나와요";h.className="fbh good";nx.classList.remove("hide");nx.scrollIntoView({block:"nearest",behavior:"smooth"})}
+  else{ // 틀리면: 핵심을 읽고 초록 정답을 직접 눌러야 다음으로
+    h.textContent="❌ 아쉬워요! 노란 핵심을 읽고, 초록 정답을 눌러 보세요 👆";h.className="fbh bad";nx.classList.add("hide");
+    const rb=btns[ri];rb.disabled=false;rb.classList.add("need");
+    rb.onclick=()=>{rb.disabled=true;rb.classList.remove("need");h.textContent="👍 좋아요! "+when+" 다시 나와요";h.className="fbh good";nx.classList.remove("hide");nx.scrollIntoView({block:"nearest",behavior:"smooth"})};
+    $("mFb").scrollIntoView({block:"nearest",behavior:"smooth"});
+  }
 }
 function finish(){
   show("done");
