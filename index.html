@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ff7a45">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37,7 +38,8 @@ header p{margin:0 0 12px;color:var(--mute);font-size:14px}
 .chip.on b{color:#ffd9c7}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .row label,.row select{font-size:14px}
-.row select{padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:#fff;min-height:36px}
+.row select{padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:#fff;color:#2b2a33;-webkit-text-fill-color:#2b2a33;opacity:1;min-height:40px;min-width:76px;font-size:16px;font-family:inherit;color-scheme:light}
+.row select option{background:#fff;color:#2b2a33}
 .btn{border:0;border-radius:16px;padding:14px 18px;font-size:17px;font-family:"Jua",system-ui,sans-serif;cursor:pointer;min-height:52px}
 .btn.pri{background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--pri-d)}
 .btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pri-d)}
@@ -192,8 +194,8 @@ details>summary::-webkit-details-marker{display:none}
 
   <div class="pane hide" id="p-set">
     <div class="box"><h3>⚙️ 학습 설정</h3>
-      <div class="row"><label class="small">하루 새 카드 <select id="optLimit"><option>5</option><option>10</option><option>20</option><option>30</option><option>999</option></select> 장</label></div>
-      <div class="row"><label class="small">시험 문제 수 <select id="optExam"><option>10</option><option>20</option><option>30</option></select></label></div>
+      <div class="row"><label class="small">하루 새 카드 <select id="optLimit"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="999">전부</option></select> 장</label></div>
+      <div class="row"><label class="small">시험 문제 수 <select id="optExam"><option value="10">10</option><option value="20">20</option><option value="30">30</option></select></label></div>
       <div class="row"><label class="small">문제 방식 <select id="optMode"><option value="mc">객관식 (보기 4개)</option><option value="flip">카드 뒤집기 (직접 떠올리기)</option></select></label></div>
     </div>
     <details class="box small" style="line-height:1.6">
