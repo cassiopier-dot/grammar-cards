@@ -126,6 +126,20 @@ details.box[open] summary{margin-bottom:10px}
 .blank{display:inline-block;min-width:64px;border-bottom:4px solid var(--pri);text-align:center;color:var(--pri-d)}
 .fnin{width:100%;border:3px solid var(--line);border-radius:16px;padding:14px;font-size:22px;font-family:inherit;text-align:center;background:#fff;color:var(--ink);margin-bottom:10px}
 .fnrow{display:flex;gap:10px}.fnrow .btn{flex:1}
+.hd{display:flex;justify-content:space-between;align-items:center;margin:2px 0 8px}
+.hd h1{margin:0;font-size:24px}
+.gear{border:2px solid var(--line);background:#fff;border-radius:14px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.gear.on{background:var(--sel)}
+#home{padding-bottom:84px}
+.pane>.box,.pane>.fin{margin:10px 0}
+details>summary{cursor:pointer;font-size:15px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+#selInfo{color:var(--mute);font-size:13px;margin-left:6px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.nav button{flex:1;max-width:180px;border:0;background:none;font-family:inherit;font-size:13px;color:var(--mute);padding:4px 0;cursor:pointer;min-height:50px;border-radius:12px}
+.nav button i{display:block;font-style:normal;font-size:22px;line-height:1.2}
+.nav button.on{color:var(--pri-d);background:#fff1e8;font-weight:700}
+.nav.off{display:none}
 .opt.need{animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(47,179,107,.35)}}
 @media (prefers-reduced-motion:reduce){.opt.need{animation:none}}
@@ -135,65 +149,78 @@ details.box[open] summary{margin-bottom:10px}
 <div class="wrap">
 
 <section id="home">
-  <header>
-    <h1>📚 현준이 외우기 카드</h1>
-    <p>틀린 카드는 더 자주, 잘 아는 카드는 더 늦게 다시 나와요. 새 카드가 추가돼도 외운 기록은 그대로예요.</p>
-  </header>
+  <header class="hd"><h1>📚 외우기</h1><button class="gear" id="gearBtn" aria-label="설정">⚙️</button></header>
 
-  <div class="decks" id="decks"></div>
-  <div class="banner hide" id="banner"><span id="bannerTx"></span><button id="bannerBtn">확인</button></div>
-
-  <div class="tiles">
-    <div class="tile due"><b id="tDue">0</b><span>오늘 복습</span></div>
-    <div class="tile new"><b id="tNew">0</b><span>새 카드</span></div>
-    <div class="tile ok"><b id="tOk">0</b><span>외운 카드</span></div>
+  <div class="pane" id="p-study">
+    <div class="decks" id="decks"></div>
+    <div class="banner hide" id="banner"><span id="bannerTx"></span><button id="bannerBtn">확인</button></div>
+    <div class="tiles">
+      <div class="tile due"><b id="tDue">0</b><span>오늘 복습</span></div>
+      <div class="tile new"><b id="tNew">0</b><span>새 카드</span></div>
+      <div class="tile ok"><b id="tOk">0</b><span>외운 카드</span></div>
+    </div>
+    <button class="btn pri big" id="startBtn">▶ 공부 시작</button>
+    <p class="small" id="homeMsg" style="text-align:center;min-height:18px;margin:8px 0"></p>
+    <details class="box small" id="unitBox">
+      <summary>📂 공부할 단원 <span id="selInfo"></span></summary>
+      <div class="row"><button class="btn ghost" id="allBtn" style="min-height:38px;padding:6px 14px;font-size:14px">전체 선택</button></div>
+      <div class="chips" id="chips"></div>
+    </details>
+    <div class="box"><h3>📅 앞으로 7일 복습할 카드 수</h3><div class="fc" id="fc"></div></div>
   </div>
-  <button class="btn pri big" id="startBtn">공부 시작</button>
-  <button class="btn ghost big" id="examBtn" style="margin-top:8px">📝 시험 보기 (앞뒤로 이동·마지막에 채점)</button>
-  <div class="fin" id="finBox"></div>
-  <p class="small" id="homeMsg" style="text-align:center;min-height:18px;margin:8px 0"></p>
 
-  <div class="box"><h3>📅 앞으로 7일 복습할 카드 수</h3><div class="fc" id="fc"></div></div>
+  <div class="pane hide" id="p-test">
+    <button class="btn pri big" id="examBtn">📝 시험 보기</button>
+    <p class="small" style="margin:6px 2px 12px">앞뒤로 이동하며 풀고, 마지막에 채점해요. 틀린 문제는 복습에 다시 들어가요.</p>
+    <div class="fin" id="finBox"></div>
+  </div>
 
-  <div class="row"><button class="btn ghost" id="allBtn" style="min-height:40px;padding:8px 14px;font-size:15px">전체 선택</button><span class="small" id="selInfo"></span></div>
-  <div class="chips" id="chips"></div>
-  <div class="row"><label class="small">하루 새 카드 <select id="optLimit"><option>5</option><option>10</option><option>20</option><option>30</option><option>999</option></select> 장</label></div>
-
-  <div class="row"><label class="small">시험 문제 수 <select id="optExam"><option>10</option><option>20</option><option>30</option></select></label></div>
-  <div class="row"><label class="small">문제 방식 <select id="optMode"><option value="mc">객관식 (보기 4개)</option><option value="flip">카드 뒤집기 (직접 떠올리기)</option></select></label></div>
-
-  <details class="box" id="addBox">
-    <summary>➕ 내 카드 만들기</summary>
-    <div class="f">
-      <textarea id="nq" placeholder="앞면 (질문)  예) 'happy' 는 무슨 뜻?"></textarea>
-      <textarea id="na" placeholder="뒷면 (정답)  예) 행복한"></textarea>
-      <input id="nen" placeholder="영어 예문 (없어도 돼요)">
-      <input id="nko" placeholder="예문 뜻 (없어도 돼요)">
-      <button class="btn pri" id="addBtn" style="min-height:46px;font-size:16px">카드 추가</button>
-      <div class="small" id="addMsg"></div>
+  <div class="pane hide" id="p-cards">
+    <div class="box" id="addBox">
+      <h3>✏️ 내 카드 만들기</h3>
+      <div class="f">
+        <textarea id="nq" placeholder="앞면 (질문)  예) 'happy' 는 무슨 뜻?"></textarea>
+        <textarea id="na" placeholder="뒷면 (정답)  예) 행복한"></textarea>
+        <input id="nen" placeholder="영어 예문 (없어도 돼요)">
+        <input id="nko" placeholder="예문 뜻 (없어도 돼요)">
+        <button class="btn pri" id="addBtn" style="min-height:46px;font-size:16px">카드 추가</button>
+        <div class="small" id="addMsg"></div>
+      </div>
     </div>
-    <div id="mineList"></div>
-  </details>
+    <div class="box"><h3>내가 만든 카드</h3><div id="mineList"></div><p class="small" id="mineEmpty" style="margin:0">아직 없어요.</p></div>
+  </div>
 
-  <details class="box small" style="line-height:1.6">
-    <summary>🧠 어떻게 다시 나오나요?</summary>
-    새 카드 → 10분 → 1일 → 3일 → 7일 → 14일 → 30일 뒤에 다시 나와요.<br>
-    <b>😵 몰라요</b> 1분 뒤 처음부터 · <b>😅 어려워요</b> 같은 간격 · <b>🙂 알아요</b> 한 칸 뒤로 · <b>😎 쉬워요</b> 두 칸 뒤로.<br>
-    하루에 조금씩, 매일 하는 게 제일 좋아요!
-  </details>
-
-  <details class="box small">
-    <summary>💾 기록 백업 / 복원</summary>
-    <div class="f">
-      <div>폰을 바꾸거나 브라우저 기록을 지우기 전에 백업해 두세요.</div>
-      <button class="btn ghost" id="bkMake" style="min-height:44px;font-size:15px">백업 만들기 (복사)</button>
-      <textarea id="bk" placeholder="여기에 백업 글을 붙여 넣고 '복원'을 누르세요"></textarea>
-      <button class="btn ghost" id="bkRestore" style="min-height:44px;font-size:15px">복원하기</button>
-      <div id="bkMsg"></div>
-      <button class="btn ghost" id="resetBtn" style="min-height:36px;padding:6px 12px;font-size:13px">진행 기록 지우기</button>
+  <div class="pane hide" id="p-set">
+    <div class="box"><h3>⚙️ 학습 설정</h3>
+      <div class="row"><label class="small">하루 새 카드 <select id="optLimit"><option>5</option><option>10</option><option>20</option><option>30</option><option>999</option></select> 장</label></div>
+      <div class="row"><label class="small">시험 문제 수 <select id="optExam"><option>10</option><option>20</option><option>30</option></select></label></div>
+      <div class="row"><label class="small">문제 방식 <select id="optMode"><option value="mc">객관식 (보기 4개)</option><option value="flip">카드 뒤집기 (직접 떠올리기)</option></select></label></div>
     </div>
-  </details>
-  <p class="small" id="ver" style="text-align:center"></p>
+    <details class="box small" style="line-height:1.6">
+      <summary>🧠 어떻게 다시 나오나요?</summary>
+      새 카드 → 10분 → 1일 → 3일 → 7일 → 14일 → 30일 뒤에 다시 나와요.<br>
+      <b>😵 몰라요</b> 처음부터 · <b>😅 어려워요</b> 같은 간격 · <b>🙂 알아요</b> 한 칸 뒤로 · <b>😎 쉬워요</b> 두 칸 뒤로.<br>
+      하루에 조금씩, 매일 하는 게 제일 좋아요!
+    </details>
+    <details class="box small">
+      <summary>💾 기록 백업 / 복원</summary>
+      <div class="f">
+        <div>폰을 바꾸거나 브라우저 기록을 지우기 전에 백업해 두세요.</div>
+        <button class="btn ghost" id="bkMake" style="min-height:44px;font-size:15px">백업 만들기 (복사)</button>
+        <textarea id="bk" placeholder="여기에 백업 글을 붙여 넣고 '복원'을 누르세요"></textarea>
+        <button class="btn ghost" id="bkRestore" style="min-height:44px;font-size:15px">복원하기</button>
+        <div id="bkMsg"></div>
+        <button class="btn ghost" id="resetBtn" style="min-height:36px;padding:6px 12px;font-size:13px">진행 기록 지우기</button>
+      </div>
+    </details>
+    <p class="small" id="ver" style="text-align:center"></p>
+  </div>
+
+  <nav class="nav" id="nav">
+    <button data-t="study" class="on"><i>📖</i>학습</button>
+    <button data-t="test"><i>📝</i>시험·정리</button>
+    <button data-t="cards"><i>✏️</i>카드</button>
+  </nav>
 </section>
 
 <section id="study" class="hide">
@@ -359,7 +386,7 @@ function renderHome(){
     b.onclick=()=>{const n=+u;S.has(n)?S.delete(n):S.add(n);renderHome()};
     box.append(b);
   }
-  $("selInfo").textContent="선택한 카드 "+list.length+"장";
+  $("selInfo").textContent="· 선택 "+list.length+"장";
   $("allBtn").textContent=S.size===Object.keys(d.units).length?"전체 해제":"전체 선택";
   // 7일 예보
   const t0=startOfToday(),buck=[0,0,0,0,0,0,0];
@@ -372,7 +399,7 @@ function renderHome(){
   $("homeMsg").textContent=!d.cards.length?"아직 카드가 없어요. 아래 '내 카드 만들기'로 추가해 보세요!":((k.due+newAvail)?"":"지금 공부할 카드가 없어요. 😎 잘했어요!");
   renderFinBox();
   // 내 카드 목록
-  const ml=$("mineList");ml.innerHTML="";
+  const ml=$("mineList");ml.innerHTML="";$("mineEmpty").classList.toggle("hide",store.my.length>0);
   store.my.forEach(c=>{const r=document.createElement("div");r.className="mine";
     const s=document.createElement("span");s.textContent=c.q.replace(/\n/g," ")+"  →  "+c.a.replace(/\n/g," ");
     const x=document.createElement("button");x.type="button";x.textContent="삭제";
@@ -674,6 +701,18 @@ $("fnOk").onclick=checkFin;$("fnHint").onclick=hintFin;$("fnNext").onclick=nextF
 $("fnInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();checkFin()}};
 $("fnQuit").onclick=()=>{renderHome();show("home")};
 $("fnHome").onclick=()=>{renderHome();show("home")};$("fnAgain").onclick=()=>startFin(fn.unit,fn.mode);
+
+// ===== 탭 (학습 / 시험·정리 / 카드 / 설정) =====
+let tab="study";
+function setTab(t){
+  tab=t;
+  ["study","test","cards","set"].forEach(x=>$("p-"+x).classList.toggle("hide",x!==t));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  $("gearBtn").classList.toggle("on",t==="set");$("gearBtn").textContent=t==="set"?"✕":"⚙️";
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$("gearBtn").onclick=()=>setTab(tab==="set"?"study":"set");
 $("startBtn").onclick=start;
 $("mNext").onclick=next;
 $("examBtn").onclick=startExam;$("exNext").onclick=examNext;$("exPrev").onclick=examPrev;
@@ -694,7 +733,7 @@ $("addBtn").onclick=()=>{
   store.my.push({id:"m"+Date.now().toString(36),q,a,en:$("nen").value.trim(),ko:$("nko").value.trim()});
   save();prep();["nq","na","nen","nko"].forEach(i=>$(i).value="");
   store.deck="my";store.known.my=store.my.map(c=>c.id);save();
-  $("addMsg").textContent="✅ 추가했어요! 이제 '내 카드' 탭에서 공부할 수 있어요.";renderHome();
+  $("addMsg").textContent="✅ 추가했어요! 학습 탭의 '✏️ 내 카드' 에서 공부할 수 있어요.";renderHome();
 };
 $("bkMake").onclick=async()=>{
   const txt=JSON.stringify({v:3,cards:store.cards,my:store.my,limit:store.limit});
