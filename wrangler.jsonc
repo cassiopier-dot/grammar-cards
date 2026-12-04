@@ -1,5 +1,7 @@
 {
   "name": "grammar-cards",
+  "main": "worker.js",
   "compatibility_date": "2026-11-29",
-  "assets": { "directory": "." }
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "kv_namespaces": [{ "binding": "SYNC", "id": "82067a7289994e36a4e46710121ba386" }]
 }
