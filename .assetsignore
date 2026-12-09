@@ -4,3 +4,6 @@ README.md
 .git
 node_modules
 worker.js
+
+.github
+apk

@@ -1,0 +1,12 @@
+{
+  "appId": "com.hyunjun.memo",
+  "appName": "현준이 외우기",
+  "webDir": "www",
+  "backgroundColor": "#fff7ec",
+  "server": {
+    "url": "https://grammar-cards.cassiopier.workers.dev",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": { "allowMixedContent": false }
+}

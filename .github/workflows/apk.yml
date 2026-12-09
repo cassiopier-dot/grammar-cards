@@ -1,0 +1,44 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["apk/**", ".github/workflows/apk.yml", "icon-512.png"]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Capacitor Android 프로젝트 만들기
+        working-directory: apk
+        env: { RUN_NUMBER: "${{ github.run_number }}" }
+        run: |
+          pip install pillow
+          npm install
+          npx cap add android
+          python3 patch.py
+          npx cap sync android
+      - name: 고정 서명 키 적용 후 APK 빌드
+        working-directory: apk/android
+        run: |
+          mkdir -p ~/.android && cp ../debug.keystore ~/.android/debug.keystore
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: 사이트에 게시 (downloads/)
+        run: |
+          mkdir -p downloads
+          cp apk/android/app/build/outputs/apk/debug/app-debug.apk downloads/hyunjun-memo.apk
+          echo "{\"build\":${{ github.run_number }},\"at\":\"$(date -u +%FT%TZ)\"}" > downloads/apk-info.json
+          git config user.name "apk-bot"; git config user.email "apk-bot@users.noreply.github.com"
+          git add downloads
+          git commit -m "APK 빌드 #${{ github.run_number }} 게시" || echo "no change"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        with: { name: hyunjun-memo-apk, path: downloads/hyunjun-memo.apk }
