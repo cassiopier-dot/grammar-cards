@@ -130,6 +130,9 @@ details.box[open] summary{margin-bottom:10px}
 .fnrow{display:flex;gap:10px}.fnrow .btn{flex:1}
 .hd{display:flex;justify-content:space-between;align-items:center;margin:2px 0 8px}
 .hd h1{margin:0;font-size:24px}
+.who{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.who button{border:0;background:#fff;color:var(--mute);font:inherit;font-size:16px;font-weight:700;padding:0 14px;height:40px;cursor:pointer}
+.who button.on{background:var(--pri);color:#fff}
 .gear{border:2px solid var(--line);background:#fff;border-radius:14px;width:44px;height:44px;font-size:20px;cursor:pointer}
 .gear.on{background:var(--sel)}
 #home{padding-bottom:84px}
@@ -184,7 +187,7 @@ input#syncIn{border:2px solid var(--line);border-radius:12px;padding:10px;font-s
 <div class="wrap">
 
 <section id="home">
-  <header class="hd"><h1>📚 외우기</h1><button class="gear" id="gearBtn" aria-label="설정">⚙️</button></header>
+  <header class="hd"><h1>📚 외우기</h1><div class="who" id="who" role="group" aria-label="누가 공부해요?"><button data-p="hj">현준</button><button data-p="sj">성준</button></div><button class="gear" id="gearBtn" aria-label="설정">⚙️</button></header>
 
   <div class="pane" id="p-study">
     <div class="decks" id="decks"></div>
@@ -381,14 +384,20 @@ input#syncIn{border:2px solid var(--line);border-radius:12px;padding:10px;font-s
 // ===== 간격 반복 (망각 곡선 사다리) =====
 const LADDER=[1,10,1440,4320,10080,20160,43200]; // 분: 1분,10분,1일,3일,7일,14일,30일
 const GRAD=4, MIN=60000, DAY=86400000;
-const KEY="hj-memo-v3", OLD="hj-grammar-b2-v2";
+// 프로필: hj=현준(기존 기록 그대로), sj=성준. 프로필마다 저장소·동기화 코드가 따로예요.
+let PROF="hj";
+try{const hm=location.hash.match(/(?:^#|&)p=(hj|sj)\b/);
+  if(hm)localStorage.setItem("hj-profile",hm[1]);
+  PROF=localStorage.getItem("hj-profile")==="sj"?"sj":"hj"}catch(e){}
+const PNAME={hj:"현준",sj:"성준"};
+const KEY=PROF==="sj"?"hj-memo-v3-sj":"hj-memo-v3", OLD="hj-grammar-b2-v2";
 
 // ===== 저장소 (카드 기록은 '덱id:카드id' 로 저장 → 카드가 추가돼도 기록 유지) =====
 let store={cards:{},my:[],myDel:[],day:"",newDone:0,bonus:0,limit:10,known:{},log:{},cnt:{},exams:[],deck:"g2",mode:"mc",goal:20,learn:1,typeUp:1,sound:1,prefAt:0,resetAt:0,dev:"",sync:{code:"",at:0}};
 try{
   const o=JSON.parse(localStorage.getItem(KEY)||"null");
   if(o&&o.cards)store=Object.assign(store,o);
-  else{ // v2 기록 이어받기
+  else if(PROF==="hj"){ // v2 기록 이어받기
     const p=JSON.parse(localStorage.getItem(OLD)||"null");
     if(p&&p.cards){for(const k in p.cards)store.cards["g2:"+k]=p.cards[k];
       ["day","newDone","bonus","limit"].forEach(f=>{if(p[f]!==undefined)store[f]=p[f]})}
@@ -977,7 +986,7 @@ $("syncJoin").onclick=()=>tryJoin($("syncIn").value);
 $("joinTake").onclick=()=>joinCode(pendingCode,"take");$("joinMerge").onclick=()=>joinCode(pendingCode,"merge");
 $("syncNowBtn").onclick=()=>syncNow();
 $("syncOffBtn").onclick=()=>{const b=$("syncOffBtn");if(b.dataset.s){store.sync={code:"",at:0};rawSave();delete b.dataset.s;b.textContent="연결 끊기";renderSync()}else{b.dataset.s=1;b.textContent="정말 끊을까요?"}};
-$("syncCopy").onclick=async()=>{const url=location.origin+location.pathname+"#s="+store.sync.code;let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
+$("syncCopy").onclick=async()=>{const url=location.origin+location.pathname+"#p="+PROF+"&s="+store.sync.code;let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
   $("syncSt").textContent=ok?"📋 복사했어요! 카톡 등으로 다른 폰에 보내서 열면 자동으로 연결돼요.":"이 주소를 다른 폰에서 열어 주세요: "+url};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")syncNow(true);else syncNow()});
 $("startBtn").onclick=start;
@@ -1022,6 +1031,9 @@ $("resetBtn").onclick=()=>{
 };
 (function(){const m=location.hash.match(/s=([a-z0-9-]{12,40})/i);if(m){history.replaceState(null,"",location.pathname);
   const code=m[1].toLowerCase();if(!store.sync||store.sync.code!==code){setTimeout(()=>{setTab("set");tryJoin(code)},400)}}})();
+document.querySelectorAll("#who button").forEach(b=>{b.classList.toggle("on",b.dataset.p===PROF);
+  b.onclick=()=>{if(b.dataset.p===PROF)return;rawSave();try{localStorage.setItem("hj-profile",b.dataset.p)}catch(e){}location.reload()}});
+document.title="외우기 · "+PNAME[PROF];
 load().then(()=>syncNow());
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 </script>
