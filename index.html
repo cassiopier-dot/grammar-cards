@@ -287,6 +287,14 @@ input#syncIn{border:2px solid var(--line);border-radius:12px;padding:10px;font-s
       하루에 조금씩, 매일 하는 게 제일 좋아요!
     </details>
     <details class="box small">
+      <summary>🔀 기록 옮기기 (현준 ↔ 성준)</summary>
+      <div class="row" style="flex-direction:column;align-items:stretch;gap:8px">
+        <div id="mvInfo"></div>
+        <div style="display:flex;gap:8px"><select id="mvDay" style="flex:1"></select><button class="btn ghost" id="mvBtn" style="min-height:44px;font-size:15px">옮기기</button></div>
+        <div class="small" id="mvMsg"></div>
+      </div>
+    </details>
+    <details class="box small">
       <summary>💾 기록 백업 / 복원</summary>
       <div class="f">
         <div>폰을 바꾸거나 브라우저 기록을 지우기 전에 백업해 두세요.</div>
@@ -1085,6 +1093,39 @@ $("addBtn").onclick=()=>{
   store.deck="my";store.known.my=store.my.map(c=>c.id);save();
   $("addMsg").textContent="✅ 추가했어요! 학습 탭의 '✏️ 내 카드' 에서 공부할 수 있어요.";renderHome();
 };
+// ===== 기록 옮기기: 선택한 날짜부터의 기록을 다른 프로필로 =====
+const OTHER=PROF==="sj"?"hj":"sj",OKEY=OTHER==="sj"?"hj-memo-v3-sj":"hj-memo-v3";
+const dnum=k=>{const p=k.split("-").map(Number);return p[0]*10000+p[1]*100+p[2]};
+const cardT=st=>st.t||(st.due-LADDER[Math.min(6,st.s||0)]*MIN);
+function mvDays(){const ks=new Set([...Object.keys(store.log||{}),...Object.keys(store.cnt||{})]);return[...ks].sort((a,b)=>dnum(b)-dnum(a))}
+function renderMove(){
+  $("mvInfo").textContent="지금은 '"+PNAME[PROF]+"' 기록이에요. 고른 날짜(포함) 이후에 공부한 기록을 '"+PNAME[OTHER]+"' 로 옮겨요.";
+  const sl=$("mvDay");sl.innerHTML="";
+  mvDays().forEach(d=>{const n=Object.values(store.cnt[d]||{}).reduce((a,b)=>a+b,0),m=(store.log[d]||[]).length;const o=document.createElement("option");o.value=d;
+    const [y,mo,da]=d.split("-");o.textContent=mo+"월 "+da+"일 · 푼 문제 "+n+"개, 카드 "+m+"장";sl.append(o)});
+  if(!sl.options.length){const o=document.createElement("option");o.textContent="기록이 없어요";o.value="";sl.append(o)}
+}
+$("mvBtn").onclick=()=>{
+  const b=$("mvBtn"),d=$("mvDay").value;if(!d)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="정말? 한 번 더";$("mvMsg").textContent=PNAME[PROF]+" → "+PNAME[OTHER]+" 로 옮겨요. 이 날짜 이후 기록이 "+PNAME[PROF]+" 쪽에서는 빠져요.";return}
+  delete b.dataset.sure;b.textContent="옮기기";
+  const [y,mo,da]=d.split("-").map(Number),cut=new Date(y,mo-1,da).getTime(),dn=dnum(d);
+  const m={cards:{},log:{},cnt:{},exams:[],my:[],myDel:[],known:{},resetAt:0,prefAt:0,pref:{}};
+  for(const k in store.cards)if(cardT(store.cards[k])>=cut)m.cards[k]=store.cards[k];
+  for(const k in store.log)if(dnum(k)>=dn)m.log[k]=store.log[k];
+  for(const k in store.cnt)if(dnum(k)>=dn)m.cnt[k]=store.cnt[k];
+  m.exams=(store.exams||[]).filter(e=>e.at>=cut);
+  const n=Object.keys(m.cards).length;
+  let o=null;try{o=JSON.parse(localStorage.getItem(OKEY)||"null")}catch(e){}
+  o=Object.assign({cards:{},my:[],myDel:[],day:"",newDone:0,bonus:0,limit:10,known:{},log:{},cnt:{},exams:[],deck:"g2",mode:"mc",goal:20,learn:1,typeUp:1,sound:1,prefAt:0,resetAt:0,dev:store.dev,sync:{code:"",at:0}},o||{});
+  const z=hjMerge({cards:o.cards,my:o.my,myDel:o.myDel,log:o.log,cnt:o.cnt,exams:o.exams,known:o.known,resetAt:o.resetAt||0,prefAt:o.prefAt||0},m);
+  Object.assign(o,{cards:z.cards,log:z.log,cnt:z.cnt,exams:z.exams,known:z.known});
+  try{localStorage.setItem(OKEY,JSON.stringify(o))}catch(e){$("mvMsg").textContent="저장에 실패했어요.";return}
+  let msg="✅ 카드 "+n+"장 기록을 "+PNAME[OTHER]+" 쪽에 옮겼어요. 위에서 '"+PNAME[OTHER]+"' 을 눌러 확인해 보세요.";
+  if(store.sync&&store.sync.code)msg+=" (동기화가 켜져 있어서 "+PNAME[PROF]+" 쪽 기록은 지우지 않고 복사만 했어요)";
+  else{for(const k in m.cards)delete store.cards[k];for(const k in m.log)delete store.log[k];for(const k in m.cnt)delete store.cnt[k];store.exams=(store.exams||[]).filter(e=>e.at<cut);save();prep();renderHome()}
+  $("mvMsg").textContent=msg;renderMove();
+};
 $("bkMake").onclick=async()=>{
   const txt=JSON.stringify({v:4,prof:PROF,cards:store.cards,my:store.my,myDel:store.myDel||[],log:store.log||{},cnt:store.cnt||{},exams:store.exams||[],known:store.known||{},limit:store.limit});
   $("bk").value=txt;let ok=false;
@@ -1110,6 +1151,7 @@ $("resetBtn").onclick=()=>{
 document.querySelectorAll("#who button").forEach(b=>{b.classList.toggle("on",b.dataset.p===PROF);
   b.onclick=()=>{if(b.dataset.p===PROF)return;rawSave();try{localStorage.setItem("hj-profile",b.dataset.p)}catch(e){}location.reload()}});
 document.title="외우기 · "+PNAME[PROF];
+renderMove();
 load().then(()=>syncNow());
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 </script>
