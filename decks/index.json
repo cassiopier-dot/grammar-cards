@@ -3,6 +3,10 @@
   {
    "id": "g2",
    "file": "decks/grammar-b2.json"
+  },
+  {
+   "id": "g3",
+   "file": "decks/grammar-mid.json"
   }
  ]
 }

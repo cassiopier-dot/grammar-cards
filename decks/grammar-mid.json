@@ -1,0 +1,999 @@
+{
+ "id": "g3",
+ "title": "중등 핵심 문법",
+ "emoji": "🎓",
+ "units": {
+  "1": {
+   "title": "문장 성분 (주어·목적어·보어)",
+   "tag": "문장 성분"
+  },
+  "2": {
+   "title": "조동사",
+   "tag": "조동사"
+  },
+  "3": {
+   "title": "to부정사",
+   "tag": "to부정사"
+  },
+  "4": {
+   "title": "동명사",
+   "tag": "동명사"
+  },
+  "5": {
+   "title": "현재완료",
+   "tag": "현재완료"
+  },
+  "6": {
+   "title": "수동태",
+   "tag": "수동태"
+  },
+  "7": {
+   "title": "비교급·최상급",
+   "tag": "비교·최상급"
+  },
+  "8": {
+   "title": "접속사",
+   "tag": "접속사"
+  },
+  "9": {
+   "title": "관계대명사",
+   "tag": "관계대명사"
+  }
+ },
+ "cards": [
+  {
+   "id": "1-1",
+   "u": 1,
+   "q": "문장 성분이 뭐예요?\n(품사와 달라요!)",
+   "a": "품사(명사·동사…)는 단어의 '종류',\n문장 성분(주어·목적어…)은 문장 안에서의 '역할'이에요.\n같은 명사라도 자리에 따라 역할이 달라져요.",
+   "en": "Tom likes apples.",
+   "ko": "톰은 사과를 좋아해.",
+   "o": [
+    "단어가 문장 안에서 맡은 역할",
+    "단어의 종류 (명사·동사…)",
+    "문장 끝에 붙는 부호",
+    "단어를 읽는 소리"
+   ],
+   "h": "🧩 문장 성분 = 단어가 문장 안에서 맡은 '역할'",
+   "f": {
+    "q": "품사는 단어의 '종류', 문장 성분은 문장 안에서의 ( ___ ) 이에요.",
+    "a": "역할",
+    "c": [
+     "종류",
+     "길이",
+     "발음"
+    ]
+   },
+   "w": {
+    "q": "'문장 성분' 이 뭘까요? 뜻을 써 보세요.",
+    "a": "단어가 문장 안에서 맡은 역할",
+    "k": [
+     [
+      "역할",
+      "자리"
+     ],
+     [
+      "문장"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "1-2",
+   "u": 1,
+   "q": "주어 (subject · 섭직트)가 뭐예요?\n(S)",
+   "a": "동작을 하거나 설명의 대상이 되는 사람·것.\n보통 문장 맨 앞에 있어요.\nTom runs fast. → Tom 이 주어",
+   "en": "Tom runs fast.",
+   "ko": "톰은 빠르게 달려.",
+   "o": [
+    "'누가 / 무엇이' 에 해당하는 말",
+    "'누구를 / 무엇을' 에 해당하는 말",
+    "'어떻게' 에 해당하는 말",
+    "'언제' 에 해당하는 말"
+   ],
+   "h": "👉 주어 = '누가 / 무엇이' (동사 앞에 와요)",
+   "f": {
+    "q": "Tom runs fast. 에서 주어는? ( ___ )",
+    "t": "주어 찾기",
+    "a": "Tom"
+   }
+  },
+  {
+   "id": "1-3",
+   "u": 1,
+   "q": "목적어 (object · 압젝트)가 뭐예요?\n(O)",
+   "a": "동사의 동작을 받는 사람·것.\nTom likes apples. → apples 가 목적어\n(목적어 = 동사 뒤에서 '~을/를')",
+   "en": "I eat an apple.",
+   "ko": "나는 사과를 먹어.",
+   "o": [
+    "'누구를 / 무엇을' 에 해당하는 말",
+    "'누가 / 무엇이' 에 해당하는 말",
+    "'어디서' 에 해당하는 말",
+    "'왜' 에 해당하는 말"
+   ],
+   "h": "👉 목적어 = '누구를 / 무엇을' (동사 뒤에 와요)",
+   "f": {
+    "q": "I eat an apple. 에서 목적어는? ( ___ )",
+    "t": "목적어 찾기",
+    "a": "an apple",
+    "alt": [
+     "apple"
+    ]
+   },
+   "w": {
+    "q": "'목적어' 가 뭘까요? 뜻을 써 보세요.",
+    "a": "'누구를 / 무엇을' 에 해당하는 말",
+    "k": [
+     [
+      "누구를",
+      "무엇을",
+      "동작을 받",
+      "동작을받"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "1-4",
+   "u": 1,
+   "q": "보어 (complement · 컴플리먼트)가 뭐예요?\n(C)",
+   "a": "주어가 '어떤지 / 무엇인지' 설명해요.\nShe is kind. → kind 가 보어 (She = kind)\n주로 be동사(is, am, are) 뒤에 와요.",
+   "en": "She is kind.",
+   "ko": "그녀는 친절해.",
+   "o": [
+    "주어가 어떤지·무엇인지 설명하는 말",
+    "동작을 받는 말",
+    "'언제'를 알려 주는 말",
+    "문장 맨 앞에 오는 말"
+   ],
+   "h": "👉 보어 = 주어를 '설명'해 주는 말 (주어 = 보어)",
+   "f": {
+    "q": "She is a teacher. 에서 보어는? ( ___ )",
+    "t": "보어 찾기",
+    "a": "a teacher",
+    "alt": [
+     "teacher"
+    ]
+   },
+   "w": {
+    "q": "'보어' 가 뭘까요? 뜻을 써 보세요.",
+    "a": "주어(나 목적어)를 설명해 주는 말",
+    "k": [
+     [
+      "설명",
+      "어떤지",
+      "무엇인지"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "1-5",
+   "u": 1,
+   "q": "동사 (verb · 벌브)는\n문장에서 어떤 역할?\n(V)",
+   "a": "문장에서 동작이나 상태를 말해요.\n영어는 주어 바로 뒤에 동사가 와요.\nTom likes apples. → likes 가 동사",
+   "en": "Tom likes apples.",
+   "ko": "톰은 사과를 좋아해.",
+   "o": [
+    "동작이나 상태를 말하는 중심 말",
+    "동작을 받는 말",
+    "이름을 대신하는 말",
+    "문장을 꾸미기만 하는 말"
+   ],
+   "h": "🏃 동사 = 문장의 중심! 주어 바로 뒤에서 '~한다 / ~이다'"
+  },
+  {
+   "id": "1-6",
+   "u": 1,
+   "q": "수식어 (modifier · 마디파이어)는 뭐예요?\n(M)",
+   "a": "문장 성분(S·V·O·C)을 더 자세히 꾸며 줘요.\nTom runs fast. → fast 는 수식어\n(없어도 'Tom runs.' 로 문장이 돼요!)",
+   "en": "A big dog runs fast.",
+   "ko": "큰 개가 빠르게 달려.",
+   "o": [
+    "없어도 문장이 되는 꾸밈말",
+    "꼭 있어야 하는 주어",
+    "동사를 도와주는 말",
+    "질문을 만드는 말"
+   ],
+   "h": "✨ 수식어 = 없어도 문장이 되는 꾸밈말 (형용사·부사 등)"
+  },
+  {
+   "id": "1-7",
+   "u": 1,
+   "q": "품사와 문장 성분,\n무슨 관계예요?\n(명사 → 주어·목적어)",
+   "a": "품사 = 단어의 '종류' (명사·동사·형용사…)\n문장 성분 = 문장 안에서의 '역할' (주어·목적어·보어…)\n\n명사 (noun · 나운) → 주어 / 목적어 / 보어 모두 가능\n대명사 (pronoun · 프로나운) → 주어 (I) / 목적어 (me)\n형용사 (adjective · 애젝티브) → 보어 또는 꾸밈 (수식어)\n부사 (adverb · 애드벌브) → 꾸밈 (수식어)\n동사 → 동사(V)",
+   "en": "Tom likes apples.",
+   "ko": "톰 = 명사 = 주어 / apples = 명사 = 목적어",
+   "o": [
+    "명사는 주어·목적어·보어가 될 수 있다",
+    "명사는 주어만 될 수 있다",
+    "주어는 항상 형용사다",
+    "품사와 문장 성분은 같은 말이다"
+   ],
+   "h": "🔗 한 품사가 여러 역할을 해요: 명사 → 주어 · 목적어 · 보어",
+   "f": {
+    "q": "명사는 주어, 목적어, ( ___ ) 자리에 모두 올 수 있어요.",
+    "a": "보어",
+    "c": [
+     "동사",
+     "수식어",
+     "전치사"
+    ]
+   }
+  },
+  {
+   "id": "1-8",
+   "u": 1,
+   "q": "Tom likes apples.\nApples are red.\napples 는 각각 어떤 역할?",
+   "a": "Tom likes apples. → apples = 목적어 (동사 뒤)\nApples are red. → Apples = 주어 (동사 앞)\n품사는 계속 '명사', 역할만 달라져요.",
+   "en": "Apples are red.",
+   "ko": "사과는 빨개.",
+   "o": [
+    "목적어 / 주어",
+    "주어 / 목적어",
+    "보어 / 목적어",
+    "수식어 / 주어"
+   ],
+   "h": "🍎 같은 명사도 자리에 따라 목적어 ↔ 주어로 바뀌어요"
+  },
+  {
+   "id": "1-9",
+   "u": 1,
+   "q": "영어 기본 문장 틀은?\n(S · V · O · C)",
+   "a": "1) S+V : Birds fly. (새는 난다)\n2) S+V+C : She is kind. (그녀는 친절하다)\n3) S+V+O : I eat an apple. (나는 사과를 먹는다)\n(O가 둘 / O+C 가 있는 문장도 있어요 → 중학교 5형식)",
+   "en": "I eat an apple.",
+   "ko": "나는 사과를 먹어.",
+   "o": [
+    "S+V / S+V+C / S+V+O",
+    "V+S+O 만 있다",
+    "O+S+V",
+    "S+C+V"
+   ],
+   "h": "🧱 S+V / S+V+C / S+V+O"
+  },
+  {
+   "id": "1-10",
+   "u": 1,
+   "q": "She is a teacher.\n여기서 보어는?",
+   "a": "She(주어) = a teacher(보어).\nbe동사(is) 뒤에서 주어를 설명해요.",
+   "en": "She is a teacher.",
+   "ko": "그녀는 선생님이야.",
+   "o": [
+    "a teacher",
+    "She",
+    "is",
+    "없다"
+   ],
+   "h": "'She = a teacher' 로 설명해 주는 말 → 보어"
+  },
+  {
+   "id": "1-11",
+   "u": 1,
+   "q": "I like cats.\n여기서 목적어는?",
+   "a": "I(주어) like(동사) cats(목적어).\n'무엇을 좋아해?' → cats",
+   "en": "I like cats.",
+   "ko": "나는 고양이를 좋아해.",
+   "o": [
+    "cats",
+    "I",
+    "like",
+    "없다"
+   ],
+   "h": "동사 like 의 대상 = cats → 목적어"
+  },
+  {
+   "id": "2-1",
+   "u": 2,
+   "q": "조동사가 뭐예요?",
+   "a": "동사 앞에서 '능력·미래·의무' 같은 뜻을 더해 줘요.\n조동사 뒤에는 항상 동사원형!\n주어가 he/she 여도 -s 를 안 붙여요.",
+   "en": "She can swim.",
+   "ko": "그녀는 수영할 수 있어.",
+   "o": [
+    "동사를 도와 뜻을 더하는 말 (뒤에 동사원형)",
+    "명사를 꾸미는 말",
+    "시간을 알려 주는 말",
+    "문장을 끝내는 부호"
+   ],
+   "h": "🛟 조동사 = 동사를 도와주는 말 (can, will, must…) + 동사원형",
+   "f": {
+    "q": "조동사 뒤에는 항상 ( ___ ) 이 와요.",
+    "a": "동사원형",
+    "c": [
+     "과거형",
+     "-ing 형",
+     "명사"
+    ]
+   }
+  },
+  {
+   "id": "2-2",
+   "u": 2,
+   "q": "can 의 뜻 두 가지는?",
+   "a": "능력: I can swim. (나는 수영할 수 있어)\n허락: You can go home. (집에 가도 돼)\n부정: can't = cannot",
+   "en": "You can use my pen.",
+   "ko": "내 펜 써도 돼.",
+   "o": [
+    "~할 수 있다 / ~해도 좋다",
+    "~할 것이다 / ~였다",
+    "~해야 한다 / ~하지 마라",
+    "~일지도 모른다 / ~였다"
+   ],
+   "h": "can = ~할 수 있다 (능력) · ~해도 좋다 (허락)"
+  },
+  {
+   "id": "2-3",
+   "u": 2,
+   "q": "will 은 어떤 뜻?",
+   "a": "앞으로 할 일을 말해요.\nI will study. (나는 공부할 거야)\n부정: will not = won't",
+   "en": "It will rain tomorrow.",
+   "ko": "내일 비가 올 거야.",
+   "o": [
+    "~할 것이다 (미래)",
+    "~했다 (과거)",
+    "~하는 중이다",
+    "~해 본 적 있다"
+   ],
+   "h": "will = ~할 것이다 (미래) · will + 동사원형",
+   "f": {
+    "q": "I ( ___ ) study tomorrow. (내일 공부할 거야)",
+    "t": "미래",
+    "a": "will"
+   }
+  },
+  {
+   "id": "2-4",
+   "u": 2,
+   "q": "must 와 should 의 차이는?",
+   "a": "must : 의무·강한 필요 → You must wear a helmet.\nshould : 충고·조언 → You should sleep early.\n부정: must not = 하면 안 된다 / should not = 하지 않는 게 좋다",
+   "en": "You should drink more water.",
+   "ko": "너는 물을 더 마시는 게 좋아.",
+   "o": [
+    "must = 꼭 해야 한다 / should = 하는 게 좋다",
+    "must = 하는 게 좋다 / should = 꼭 해야 한다",
+    "둘 다 '~할 수 있다'",
+    "둘 다 '~했다'"
+   ],
+   "h": "must = 꼭 해야 한다(강함) · should = 하는 게 좋다(충고)"
+  },
+  {
+   "id": "2-5",
+   "u": 2,
+   "q": "조동사 부정문·의문문은?",
+   "a": "부정: She can't swim.\n의문: Can she swim?\n대답: Yes, she can. / No, she can't.\n(do / does 는 필요 없어요!)",
+   "en": "Can you help me?",
+   "ko": "나를 도와줄 수 있어?",
+   "o": [
+    "Can she swim? / She can't swim.",
+    "Does she can swim?",
+    "She not can swim.",
+    "Is she can swim?"
+   ],
+   "h": "부정: 조동사 + not + 동사원형 · 의문: 조동사를 주어 앞으로"
+  },
+  {
+   "id": "3-1",
+   "u": 3,
+   "q": "to부정사의 모양은?",
+   "a": "'to + 동사원형' 덩어리예요.\n주어가 뭐든 to 뒤에는 항상 동사원형!\n뜻에 따라 3가지 용법으로 나눠요.",
+   "en": "I like to read.",
+   "ko": "나는 읽는 것을 좋아해.",
+   "o": [
+    "to + 동사원형",
+    "to + 동사-ing",
+    "to + 과거형",
+    "to + 명사"
+   ],
+   "h": "to + 동사원형 (to eat, to go)",
+   "f": {
+    "q": "to부정사는 to + ( ___ ) 모양이에요.",
+    "a": "동사원형",
+    "c": [
+     "과거형",
+     "-ing 형",
+     "명사"
+    ]
+   }
+  },
+  {
+   "id": "3-2",
+   "u": 3,
+   "q": "to부정사 명사적 용법은?",
+   "a": "to + 동사원형 이 '~하는 것' 이 돼서 명사처럼 쓰여요.\nTo read is fun. (읽는 것은 재미있다)\nI want to eat pizza. (먹고 싶다)",
+   "en": "I want to eat pizza.",
+   "ko": "나는 피자를 먹고 싶어.",
+   "o": [
+    "~하는 것 (명사 역할)",
+    "~할 (명사를 꾸밈)",
+    "~하기 위해 (목적)",
+    "~했다 (과거)"
+   ],
+   "h": "명사적 용법 = ~하는 것 (주어·목적어·보어 자리)"
+  },
+  {
+   "id": "3-3",
+   "u": 3,
+   "q": "to부정사 형용사적 용법은?",
+   "a": "명사 바로 뒤에서 '~할' 이라고 꾸며 줘요.\nI have a book to read. (읽을 책)\nSomething to drink (마실 것)",
+   "en": "I have a book to read.",
+   "ko": "나는 읽을 책이 있어.",
+   "o": [
+    "~할 (앞 명사를 꾸밈)",
+    "~하는 것",
+    "~하기 위해",
+    "~해서 기쁘다"
+   ],
+   "h": "형용사적 용법 = ~할 (명사를 뒤에서 꾸밈)"
+  },
+  {
+   "id": "3-4",
+   "u": 3,
+   "q": "to부정사 부사적 용법은?",
+   "a": "목적: I went there to buy milk. (우유를 사기 위해)\n이유: I'm glad to see you. (너를 봐서 기뻐)\n동사나 형용사를 꾸며 줘요.",
+   "en": "I went there to buy milk.",
+   "ko": "나는 우유를 사러 거기에 갔어.",
+   "o": [
+    "~하기 위해 / ~해서",
+    "~하는 것",
+    "~할 (명사 꾸밈)",
+    "~하는 중"
+   ],
+   "h": "부사적 용법 = ~하기 위해 (목적) · ~해서 (감정의 이유)"
+  },
+  {
+   "id": "3-5",
+   "u": 3,
+   "q": "want, hope, decide 뒤에는?",
+   "a": "이 동사들은 뒤에 'to + 동사원형' 을 목적어로 써요.\nHe decided to study. (그는 공부하기로 했다)\n❌ want studying",
+   "en": "He decided to study.",
+   "ko": "그는 공부하기로 결심했어.",
+   "o": [
+    "to + 동사원형",
+    "동사-ing",
+    "과거형",
+    "동사 + s"
+   ],
+   "h": "want · hope · plan · decide + to + 동사원형"
+  },
+  {
+   "id": "4-1",
+   "u": 4,
+   "q": "동명사의 모양은?",
+   "a": "-ing 가 붙지만 '~하는 것' 이라는 명사 역할을 해요.\nSwimming is fun. (수영하는 것은 재미있다)",
+   "en": "Swimming is fun.",
+   "ko": "수영하는 것은 재미있어.",
+   "o": [
+    "동사원형 + -ing (~하는 것)",
+    "동사원형 + -ed",
+    "to + 동사원형",
+    "동사원형 + s"
+   ],
+   "h": "동명사 = 동사원형 + -ing (뜻은 '~하는 것')",
+   "f": {
+    "q": "Swimming is fun. 의 Swimming 은 동사원형 + ( ___ ) 모양이에요.",
+    "a": "ing",
+    "alt": [
+     "-ing"
+    ]
+   }
+  },
+  {
+   "id": "4-2",
+   "u": 4,
+   "q": "동명사는 문장에서 어떤 자리?",
+   "a": "주어: Reading is fun.\n목적어: I like reading.\n보어: My hobby is reading.",
+   "en": "My hobby is reading books.",
+   "ko": "내 취미는 책 읽기야.",
+   "o": [
+    "주어 · 목적어 · 보어",
+    "동사 자리만",
+    "꾸미는 말(수식어)만",
+    "문장 맨 끝 부호"
+   ],
+   "h": "동명사 = 명사처럼 주어 · 목적어 · 보어 자리"
+  },
+  {
+   "id": "4-3",
+   "u": 4,
+   "q": "enjoy, finish, mind 뒤에는?",
+   "a": "이 동사들은 뒤에 동명사(-ing)만 써요.\nShe enjoys dancing. (그녀는 춤추는 걸 즐긴다)\n❌ enjoy to dance",
+   "en": "She enjoys dancing.",
+   "ko": "그녀는 춤추는 걸 즐겨.",
+   "o": [
+    "동사-ing",
+    "to + 동사원형",
+    "동사원형",
+    "과거형"
+   ],
+   "h": "enjoy · finish · mind · give up · stop + 동사-ing (to ✖)",
+   "f": {
+    "q": "She enjoys ( ___ ). (dance → 동명사)",
+    "t": "-ing 로 쓰기",
+    "a": "dancing"
+   }
+  },
+  {
+   "id": "4-4",
+   "u": 4,
+   "q": "I'm reading. 와\nReading is fun. 의\n-ing 차이는?",
+   "a": "I'm reading. → am + reading = 현재진행형 (읽는 중)\nReading is fun. → Reading 이 주어 = 동명사 (읽는 것)\n앞에 be동사가 있으면 진행형, 명사 자리면 동명사!",
+   "en": "Reading is fun.",
+   "ko": "읽는 것은 재미있어.",
+   "o": [
+    "앞의 -ing = ~하는 중 / 뒤의 -ing = ~하는 것",
+    "둘 다 ~하는 중",
+    "둘 다 ~하는 것",
+    "앞의 -ing = 과거 / 뒤의 -ing = 미래"
+   ],
+   "h": "be + -ing = 진행형(~하는 중) / 명사 자리 -ing = 동명사(~하는 것)"
+  },
+  {
+   "id": "4-5",
+   "u": 4,
+   "q": "want 뒤와 enjoy 뒤는\n어떻게 달라요?",
+   "a": "want / hope / plan / decide → to + 동사원형\nenjoy / finish / mind / give up → 동사-ing\n외워 두면 시험에서 바로 풀려요!",
+   "en": "I want to go. I enjoy singing.",
+   "ko": "나는 가고 싶어. 나는 노래하는 걸 즐겨.",
+   "o": [
+    "want + to V / enjoy + V-ing",
+    "want + V-ing / enjoy + to V",
+    "둘 다 to V",
+    "둘 다 V-ing"
+   ],
+   "h": "want + to V · enjoy + V-ing"
+  },
+  {
+   "id": "5-1",
+   "u": 5,
+   "q": "현재완료의 모양은?",
+   "a": "과거에 시작해서 지금까지 이어지는 일을 말해요.\n주어가 he/she/it 이면 has.\nI have lived here for 3 years.",
+   "en": "I have lived here for 3 years.",
+   "ko": "나는 3년째 여기 살고 있어.",
+   "o": [
+    "have / has + 과거분사",
+    "be + 과거분사",
+    "did + 동사원형",
+    "will + 동사원형"
+   ],
+   "h": "have / has + 과거분사(p.p.)",
+   "f": {
+    "q": "She ( ___ ) lived here for 3 years. (현재완료)",
+    "t": "have / has",
+    "a": "has"
+   }
+  },
+  {
+   "id": "5-2",
+   "u": 5,
+   "q": "현재완료의 4가지 뜻은?",
+   "a": "경험: ~해 본 적 있다 (I have been to Jeju.)\n완료: 막 ~했다 (I have just finished.)\n계속: ~해 오고 있다 (I have lived here for 3 years.)\n결과: ~해서 지금 ~이다 (He has lost his key.)",
+   "en": "I have been to Jeju.",
+   "ko": "나는 제주도에 가 본 적 있어.",
+   "o": [
+    "경험 · 완료 · 계속 · 결과",
+    "미래 · 의무 · 허락 · 능력",
+    "주어 · 목적어 · 보어 · 수식어",
+    "현재 · 과거 · 미래 · 진행"
+   ],
+   "h": "경험 · 완료 · 계속 · 결과"
+  },
+  {
+   "id": "5-3",
+   "u": 5,
+   "q": "경험을 말할 때 자주 쓰는 말은?",
+   "a": "Have you ever been to Japan? (일본에 가 본 적 있니?)\nI have never eaten sushi. (초밥을 한 번도 먹어 본 적 없어)",
+   "en": "Have you ever been to Japan?",
+   "ko": "일본에 가 본 적 있어?",
+   "o": [
+    "ever · never · before",
+    "for · since",
+    "just · already",
+    "yesterday · ago"
+   ],
+   "h": "ever(~한 적 있니) · never(한 번도 ~ 없다) · before(전에)"
+  },
+  {
+   "id": "5-4",
+   "u": 5,
+   "q": "for 와 since 는 어떻게 달라요?",
+   "a": "for 3 years (3년 동안) → 기간\nsince 2020 (2020년부터) → 시작 시점\nI have known him for 3 years. = I have known him since 2020.",
+   "en": "I have known him since 2020.",
+   "ko": "나는 2020년부터 그를 알아 왔어.",
+   "o": [
+    "for = 기간 / since = 시작한 때",
+    "for = 시작한 때 / since = 기간",
+    "둘 다 기간",
+    "둘 다 시작한 때"
+   ],
+   "h": "for + 기간 / since + 시작한 때",
+   "f": {
+    "q": "I have lived here ( ___ ) 2020. (2020년부터)",
+    "t": "시작한 때",
+    "a": "since"
+   }
+  },
+  {
+   "id": "5-5",
+   "u": 5,
+   "q": "현재완료 부정문·의문문은?",
+   "a": "부정: I haven't finished. / She hasn't come.\n의문: Have you finished? → Yes, I have. / No, I haven't.",
+   "en": "Have you finished your homework?",
+   "ko": "숙제 다 끝냈어?",
+   "o": [
+    "Have you finished? / I haven't finished.",
+    "Did you have finished?",
+    "You have finish?",
+    "Do you have finished?"
+   ],
+   "h": "부정: have / has not + p.p. · 의문: Have / Has + 주어 + p.p. ?"
+  },
+  {
+   "id": "5-6",
+   "u": 5,
+   "q": "과거분사(p.p.)는 어떻게 만들어요?",
+   "a": "규칙: play – played – played\n불규칙: go – went – gone / eat – ate – eaten / see – saw – seen\n(원형 – 과거형 – 과거분사 를 세트로!)",
+   "en": "I have seen it before.",
+   "ko": "나는 그걸 전에 본 적 있어.",
+   "o": [
+    "규칙동사는 -ed / 불규칙동사는 외우기",
+    "모두 -ing 를 붙인다",
+    "모두 -s 를 붙인다",
+    "원형과 똑같다"
+   ],
+   "h": "규칙동사 + -ed (과거형과 같음) · 불규칙은 외우기 (go–went–gone)"
+  },
+  {
+   "id": "6-1",
+   "u": 6,
+   "q": "수동태가 뭐예요?",
+   "a": "능동태: Tom broke the window. (톰이 창문을 깼다)\n수동태: The window was broken by Tom. (창문이 톰에 의해 깨졌다)\n동작을 하는 쪽이 아니라 받는 쪽이 주어!",
+   "en": "The window was broken by Tom.",
+   "ko": "창문은 톰에 의해 깨졌어.",
+   "o": [
+    "주어가 동작을 받는 문장 (be + p.p.)",
+    "주어가 동작을 하는 문장",
+    "질문하는 문장",
+    "명령하는 문장"
+   ],
+   "h": "수동태 = 주어가 동작을 '받는' 문장 (be + p.p.)",
+   "f": {
+    "q": "수동태는 be + ( ___ ) 모양이에요.",
+    "a": "과거분사",
+    "alt": [
+     "p.p.",
+     "pp"
+    ],
+    "c": [
+     "동사원형",
+     "-ing 형",
+     "to부정사"
+    ]
+   }
+  },
+  {
+   "id": "6-2",
+   "u": 6,
+   "q": "능동태 → 수동태로\n바꾸는 순서는?",
+   "a": "Tom broke the window.\n① 목적어(the window)를 주어로\n② 동사를 be + p.p. (was broken)\n③ 원래 주어는 by Tom",
+   "en": "The window was broken by Tom.",
+   "ko": "창문은 톰에 의해 깨졌어.",
+   "o": [
+    "목적어 → 주어 / be + p.p. / by + 행위자",
+    "주어 → 목적어 / 동사원형 / to + 행위자",
+    "동사만 -ing 로",
+    "순서만 거꾸로 쓴다"
+   ],
+   "h": "목적어 → 주어 · 동사 → be + p.p. · 주어 → by + 행위자"
+  },
+  {
+   "id": "6-3",
+   "u": 6,
+   "q": "수동태의 시제는\n어떻게 나타내요?",
+   "a": "현재: English is spoken in many countries.\n과거: The room was cleaned yesterday.\n주어가 복수면 are / were.",
+   "en": "English is spoken in many countries.",
+   "ko": "영어는 많은 나라에서 쓰여.",
+   "o": [
+    "be동사 (is·are / was·were)",
+    "p.p. 모양을 바꾼다",
+    "by 를 바꾼다",
+    "시제를 나타낼 수 없다"
+   ],
+   "h": "be동사로 시제를 나타내요 (is·are = 현재 / was·were = 과거)"
+  },
+  {
+   "id": "6-4",
+   "u": 6,
+   "q": "수동태 부정문·의문문은?",
+   "a": "부정: The door wasn't locked.\n의문: Was the door locked? → Yes, it was. / No, it wasn't.",
+   "en": "Was the door locked?",
+   "ko": "문은 잠겨 있었어?",
+   "o": [
+    "Was the door locked? / The door wasn't locked.",
+    "Did the door locked?",
+    "The door not was locked.",
+    "Does the door was locked?"
+   ],
+   "h": "be동사 뒤에 not · 의문문은 be동사를 주어 앞으로"
+  },
+  {
+   "id": "6-5",
+   "u": 6,
+   "q": "'by ~' 는 언제 생략해요?",
+   "a": "My bike was stolen. (누가 훔쳤는지 모르니까 by ~ 생략)\nEnglish is spoken here. (사람들이 뻔하니까 생략)",
+   "en": "My bike was stolen.",
+   "ko": "내 자전거를 도둑맞았어.",
+   "o": [
+    "행위자가 뻔하거나 중요하지 않을 때",
+    "항상 꼭 써야 한다",
+    "의문문일 때만",
+    "과거일 때만"
+   ],
+   "h": "행위자가 뻔하거나 중요하지 않으면 생략"
+  },
+  {
+   "id": "7-1",
+   "u": 7,
+   "q": "비교급은 어떻게 만들어요?",
+   "a": "짧은 말: tall → taller than\n긴 말: beautiful → more beautiful than\n'~보다 더 ~한' 이라는 뜻이에요.",
+   "en": "My bag is bigger than yours.",
+   "ko": "내 가방이 네 것보다 커.",
+   "o": [
+    "짧은 말 -er / 긴 말 more + 원급, 뒤에 than",
+    "모두 more 만 붙인다",
+    "모두 -est 를 붙인다",
+    "than 대신 as 를 쓴다"
+   ],
+   "h": "짧은 말 + -er · 긴 말 more + 원급 · 뒤에 than",
+   "f": {
+    "q": "She is ( ___ ) than me. (tall → 비교급)",
+    "t": "비교급",
+    "a": "taller"
+   }
+  },
+  {
+   "id": "7-2",
+   "u": 7,
+   "q": "최상급은 어떻게 만들어요?",
+   "a": "tall → the tallest / beautiful → the most beautiful\n'가장 ~한' 이라는 뜻이고, 보통 뒤에 in / of 가 와요.",
+   "en": "She is the tallest in my class.",
+   "ko": "그녀는 우리 반에서 가장 키가 커.",
+   "o": [
+    "-est / most + 원급, 앞에 the",
+    "-er / more + 원급",
+    "as ~ as",
+    "원급 그대로"
+   ],
+   "h": "짧은 말 + -est · 긴 말 most + 원급 · 앞에 the"
+  },
+  {
+   "id": "7-3",
+   "u": 7,
+   "q": "불규칙 비교급·최상급은?",
+   "a": "모양이 완전히 달라서 외워야 해요.\ngood(좋은) – better – best\nbad(나쁜) – worse – worst\nmany/much(많은) – more – most",
+   "en": "This is the best pizza.",
+   "ko": "이게 최고의 피자야.",
+   "o": [
+    "good – better – best",
+    "good – gooder – goodest",
+    "good – more good – most good",
+    "good – well – best"
+   ],
+   "h": "good–better–best · bad–worse–worst · many/much–more–most",
+   "f": {
+    "q": "good – ( ___ ) – best",
+    "t": "비교급",
+    "a": "better"
+   }
+  },
+  {
+   "id": "7-4",
+   "u": 7,
+   "q": "as ~ as 는 무슨 뜻?",
+   "a": "두 대상이 똑같을 때 써요.\nHe is as tall as me. (그는 나만큼 키가 커)\n부정: not as ~ as = ~만큼 ~하지 않다",
+   "en": "He is as tall as me.",
+   "ko": "그는 나만큼 키가 커.",
+   "o": [
+    "~만큼 ~한",
+    "~보다 더 ~한",
+    "가장 ~한",
+    "~보다 덜 ~한 (than)"
+   ],
+   "h": "as + 원급 + as = ~만큼 ~한"
+  },
+  {
+   "id": "7-5",
+   "u": 7,
+   "q": "-er 붙이는 규칙은?",
+   "a": "-e 로 끝나면 -r만: large → larger\n'단모음+자음 1개' 는 자음 반복: big → bigger\n'자음+y' 는 y → ier: happy → happier",
+   "en": "He is happier than me.",
+   "ko": "그는 나보다 더 행복해.",
+   "o": [
+    "big → bigger / happy → happier",
+    "big → biger / happy → happyer",
+    "big → more big / happy → more happy",
+    "big → bigest / happy → happiest"
+   ],
+   "h": "big → bigger (자음 하나 더) · happy → happier (y→ier)"
+  },
+  {
+   "id": "8-1",
+   "u": 8,
+   "q": "접속사가 뭐예요?",
+   "a": "and · but · or · so · because · when · if · that …\nI like apples and bananas.\n문장을 길고 자연스럽게 만들어 줘요.",
+   "en": "I like apples and bananas.",
+   "ko": "나는 사과와 바나나를 좋아해.",
+   "o": [
+    "말과 말, 문장과 문장을 이어 주는 말",
+    "동작을 나타내는 말",
+    "이름을 대신하는 말",
+    "문장 끝에 붙는 부호"
+   ],
+   "h": "접속사 = 말과 말, 문장과 문장을 이어 주는 말",
+   "f": {
+    "q": "( ___ ) = 말과 말, 문장과 문장을 이어 주는 말",
+    "a": "접속사",
+    "c": [
+     "전치사",
+     "관사",
+     "부사"
+    ]
+   }
+  },
+  {
+   "id": "8-2",
+   "u": 8,
+   "q": "and · but · or · so 의 뜻은?",
+   "a": "I'm tired, but I'm happy. (피곤하지만 행복해)\nDo you want tea or coffee? (차 또는 커피?)\nIt rained, so I stayed home. (비가 와서 집에 있었어)",
+   "en": "It rained, so I stayed home.",
+   "ko": "비가 와서 나는 집에 있었어.",
+   "o": [
+    "and 그리고 / but 하지만 / or 또는 / so 그래서",
+    "and 하지만 / but 그리고",
+    "or 그래서 / so 또는",
+    "and 또는 / or 그리고"
+   ],
+   "h": "and 그리고 · but 하지만 · or 또는 · so 그래서"
+  },
+  {
+   "id": "8-3",
+   "u": 8,
+   "q": "because 와 so 의 차이는?",
+   "a": "I was late because I missed the bus. (이유 → because)\nI missed the bus, so I was late. (결과 → so)\nbecause 뒤에는 '이유', so 뒤에는 '결과' 가 와요.",
+   "en": "I was late because I missed the bus.",
+   "ko": "나는 버스를 놓쳐서 늦었어.",
+   "o": [
+    "because = 이유 / so = 결과",
+    "because = 결과 / so = 이유",
+    "둘 다 이유",
+    "둘 다 결과"
+   ],
+   "h": "because = ~때문에 (이유) · so = 그래서 (결과)"
+  },
+  {
+   "id": "8-4",
+   "u": 8,
+   "q": "when 과 if 는?",
+   "a": "When I was a child, I lived in Busan. (어렸을 때)\nIf it rains tomorrow, I will stay home. (만약 내일 비가 오면)\n※ when/if 절에서는 미래도 현재형으로! (rains ✅ will rain ✖)",
+   "en": "If it rains tomorrow, I will stay home.",
+   "ko": "내일 비가 오면 집에 있을 거야.",
+   "o": [
+    "when = ~할 때 / if = 만약 ~하면",
+    "when = 만약 ~하면 / if = ~할 때",
+    "둘 다 ~때문에",
+    "둘 다 그리고"
+   ],
+   "h": "when = ~할 때 · if = 만약 ~하면 (조건)",
+   "f": {
+    "q": "( ___ ) it rains tomorrow, I will stay home. (만약 ~하면)",
+    "t": "조건",
+    "a": "If"
+   }
+  },
+  {
+   "id": "8-5",
+   "u": 8,
+   "q": "접속사 that 은?",
+   "a": "think · know · say · hope 뒤에 that절이 와요.\nI think (that) he is kind. (나는 그가 친절하다고 생각해)\nthat 은 생략해도 돼요.",
+   "en": "I think that he is kind.",
+   "ko": "나는 그가 친절하다고 생각해.",
+   "o": [
+    "~라는 것 (생략 가능)",
+    "~할 때",
+    "~때문에",
+    "만약 ~하면"
+   ],
+   "h": "that = ~라는 것 (I think (that) ~ · 생략 가능)"
+  },
+  {
+   "id": "9-1",
+   "u": 9,
+   "q": "관계대명사가 뭐예요?",
+   "a": "I know the boy. + He is kind.\n→ I know the boy who is kind.\n(who 가 and he 를 한 번에 대신했어요)",
+   "en": "I know the boy who is kind.",
+   "ko": "나는 친절한 그 소년을 알아.",
+   "o": [
+    "접속사와 대명사 역할을 하며 앞 명사를 꾸미는 말",
+    "동사를 도와주는 말",
+    "명사 앞에 붙는 a, an, the",
+    "문장 끝 부호"
+   ],
+   "h": "관계대명사 = 접속사 + 대명사 → 앞 명사를 꾸며 줘요",
+   "f": {
+    "q": "관계대명사는 접속사 + ( ___ ) 역할을 해요.",
+    "a": "대명사",
+    "c": [
+     "부사",
+     "관사",
+     "동사"
+    ]
+   }
+  },
+  {
+   "id": "9-2",
+   "u": 9,
+   "q": "who · which · that\n어떻게 골라요?",
+   "a": "the girl who sings (노래하는 소녀)\nthe dog which runs (달리는 개)\nthe boy / the dog that ... 도 가능",
+   "en": "I have a friend who plays soccer.",
+   "ko": "나는 축구하는 친구가 있어.",
+   "o": [
+    "사람 who / 사물·동물 which / 둘 다 that",
+    "사람 which / 사물 who",
+    "모두 who 만",
+    "모두 which 만"
+   ],
+   "h": "사람 → who · 사물/동물 → which · 둘 다 → that",
+   "f": {
+    "q": "I know the girl ( ___ ) sings well. (사람)",
+    "t": "관계대명사",
+    "a": "who",
+    "alt": [
+     "that"
+    ]
+   }
+  },
+  {
+   "id": "9-3",
+   "u": 9,
+   "q": "주격 관계대명사는?",
+   "a": "관계대명사가 관계절의 '주어' 역할이면 주격.\nThis is the girl who sings well.\nwho 뒤에 동사 sings 가 바로 와요.",
+   "en": "This is the girl who sings well.",
+   "ko": "이 아이가 노래 잘하는 소녀야.",
+   "o": [
+    "뒤에 동사가 바로 온다",
+    "뒤에 주어(명사)가 온다",
+    "뒤에 형용사만 온다",
+    "뒤에 아무것도 안 온다"
+   ],
+   "h": "주격 = 뒤에 바로 동사가 와요 (who is / which runs)"
+  },
+  {
+   "id": "9-4",
+   "u": 9,
+   "q": "목적격 관계대명사는\n생략할 수 있어요?",
+   "a": "The book (which) I read was fun.\nwhich 뒤에 I read (주어+동사) → 목적격 → 생략 가능\n(주격은 생략할 수 없어요)",
+   "en": "The book I read was fun.",
+   "ko": "내가 읽은 책은 재미있었어.",
+   "o": [
+    "목적격은 생략 가능 / 주격은 불가",
+    "주격은 생략 가능 / 목적격은 불가",
+    "둘 다 생략 가능",
+    "둘 다 생략 불가"
+   ],
+   "h": "목적격 = 뒤에 '주어 + 동사' 가 와요 · 생략 가능!"
+  },
+  {
+   "id": "9-5",
+   "u": 9,
+   "q": "선행사가 뭐예요?",
+   "a": "I know the boy who is kind.\nthe boy 가 선행사 (who 가 이 명사를 꾸며요)\n선행사가 사람이면 who, 사물이면 which!",
+   "en": "I know the boy who is kind.",
+   "ko": "나는 친절한 그 소년을 알아.",
+   "o": [
+    "관계대명사 앞에서 꾸밈을 받는 명사",
+    "관계대명사 뒤의 동사",
+    "문장의 맨 마지막 말",
+    "문장의 주어"
+   ],
+   "h": "선행사 = 관계대명사 앞에서 꾸밈을 받는 명사"
+  }
+ ]
+}

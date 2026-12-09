@@ -133,6 +133,16 @@ details.box[open] summary{margin-bottom:10px}
 .who{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .who button{border:0;background:#fff;color:var(--mute);font:inherit;font-size:16px;font-weight:700;padding:0 14px;height:40px;cursor:pointer}
 .who button.on{background:var(--pri);color:#fff}
+.tspk{display:inline-block;background:#eef4ff;border:1.5px solid #b8cdf5;color:#2a5bd7;border-radius:999px;padding:0 9px;font-size:.62em;line-height:1.75;cursor:pointer;white-space:nowrap;vertical-align:middle;margin:0 2px;font-family:system-ui,sans-serif;font-weight:700;-webkit-text-fill-color:#2a5bd7;user-select:none}
+.tspk.on{background:#2a5bd7;color:#fff;-webkit-text-fill-color:#fff}
+.rd{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.rd:first-child{border-top:0}
+.rd .no{width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.rd.cur .no{background:var(--pri);color:#fff}.rd.ok .no{background:var(--ok);color:#fff}
+.rd .tx{flex:1;min-width:0}.rd .tx b{display:block;font-size:15px;word-break:keep-all}.rd .tx small{color:var(--mute);font-size:12px}
+.rd .rb2{height:7px;background:#f3e8d8;border-radius:99px;overflow:hidden;margin-top:5px}.rd .rb2 i{display:block;height:100%;background:var(--ok)}
+.rd button{min-height:38px;padding:6px 12px;font-size:14px;flex:none}
+.rd.lock{opacity:.6}.rd.cur{background:#fff3e6;margin:0 -8px;padding:10px 8px;border-radius:12px;border-top-color:transparent}
 .gear{border:2px solid var(--line);background:#fff;border-radius:14px;width:44px;height:44px;font-size:20px;cursor:pointer}
 .gear.on{background:var(--sel)}
 #home{padding-bottom:84px}
@@ -207,6 +217,7 @@ input#syncIn{border:2px solid var(--line);border-radius:12px;padding:10px;font-s
     </div>
     <button class="btn pri big" id="startBtn">▶ 공부 시작</button>
     <p class="small" id="homeMsg" style="text-align:center;min-height:18px;margin:8px 0"></p>
+    <div class="box" id="roadBox"><h3>🗺️ 전체 학습 순서</h3><p class="small" style="margin:0 0 4px">위에서부터 차례로! 한 단계를 다 외우면 다음 단계로 가요.</p><div id="road"></div></div>
     <details class="box small" id="unitBox">
       <summary>📂 공부할 단원 <span id="selInfo"></span></summary>
       <div class="row"><button class="btn ghost" id="allBtn" style="min-height:38px;padding:6px 14px;font-size:14px">전체 선택</button></div>
@@ -455,6 +466,63 @@ function counts(list){
 }
 function show(n){["home","study","done","exam","examRes","fin","finRes"].forEach(s=>$(s).classList.toggle("hide",s!==n));window.scrollTo(0,0)}
 
+// ===== 전체 학습 순서 (로드맵) =====
+const rangeU=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const STAGES=[
+  {n:"기초 용어",s:"명사·형용사·동사·주어 등",d:"g2",u:[0]},
+  {n:"문장 성분",s:"주어·목적어·보어 + 품사와의 관계",d:"g3",u:[1]},
+  {n:"I can Grammar Book 2",s:"Unit 01~12",d:"g2",u:rangeU(1,12)},
+  {n:"조동사 · to부정사 · 동명사",s:"중등 핵심 ①",d:"g3",u:[2,3,4]},
+  {n:"현재완료 · 수동태",s:"중등 핵심 ②",d:"g3",u:[5,6]},
+  {n:"비교급 · 접속사 · 관계대명사",s:"중등 핵심 ③",d:"g3",u:[7,8,9]},
+  {n:"수능 문법",s:"분사구문·가정법·관계사 심화·도치·어법 (준비 중)",lock:1}
+];
+let nextSt=-1;
+const stageCards=s=>{const d=ALL.find(x=>x.id===s.d);return d?d.cards.filter(c=>s.u.includes(+c.u)):[]};
+function goStage(i){const s=STAGES[i];if(!s||s.lock)return;store.deck=s.d;selUnits[s.d]=new Set(s.u);save();renderHome();start()}
+function renderRoad(){
+  const box=$("road");if(!box)return;box.innerHTML="";
+  const cur=STAGES.findIndex(s=>!s.lock&&counts(stageCards(s)).ok<stageCards(s).length);
+  STAGES.forEach((s,i)=>{
+    const cl=s.lock?[]:stageCards(s),m=counts(cl),full=!s.lock&&cl.length&&m.ok===cl.length;
+    const r=document.createElement("div");r.className="rd"+(s.lock?" lock":full?" ok":i===cur?" cur":"");
+    const no=document.createElement("span");no.className="no";no.textContent=full?"✓":s.lock?"🔒":i+1;
+    const tx=document.createElement("div");tx.className="tx";
+    const b=document.createElement("b");b.textContent=s.n+(i===cur?"  👈 지금 여기":"");
+    const sm=document.createElement("small");sm.textContent=s.lock?s.s:s.s+" · 외움 "+m.ok+" / "+cl.length+" (학습 "+m.seen+")";
+    tx.append(b,sm);
+    if(!s.lock){const bar=document.createElement("div");bar.className="rb2";const f=document.createElement("i");f.style.width=(cl.length?m.ok/cl.length*100:0)+"%";bar.append(f);tx.append(bar)}
+    r.append(no,tx);
+    if(!s.lock){const bt=document.createElement("button");bt.type="button";bt.className="btn "+(i===cur?"pri":"ghost");bt.textContent=full?"복습":m.seen?"이어서":"시작";bt.onclick=()=>goStage(i);r.append(bt)}
+    box.append(r);
+  });
+}
+
+// ===== 영어 소리 듣기 (🔊) =====
+function speak(t,el){
+  try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();
+    const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;
+    const v=(ss.getVoices()||[]).find(x=>/^en[-_]US/i.test(x.lang))||(ss.getVoices()||[]).find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
+    if(el){el.classList.add("on");u.onend=u.onerror=()=>el.classList.remove("on")}
+    ss.speak(u)}catch(e){}
+}
+function mkSpk(text,label){const s=document.createElement("span");s.className="tspk";s.setAttribute("role","button");s.setAttribute("aria-label",text+" 소리 듣기");s.dataset.s=text;s.textContent=label;return s}
+function decorate(){
+  const TERM=/\(([A-Za-z][A-Za-z ]*) · ([가-힣 ]+)\)/;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>(n.nodeValue.indexOf(" · ")>0&&TERM.test(n.nodeValue)&&!n.parentElement.closest(".tspk,textarea,script,style"))?1:2});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){
+    const re=new RegExp(TERM.source,"g"),t=n.nodeValue,f=document.createDocumentFragment();let last=0,m;
+    while((m=re.exec(t))){f.append(document.createTextNode(t.slice(last,m.index)));f.append(mkSpk(m[1],"🔊 "+m[1]+" · "+m[2]));last=m.index+m[0].length}
+    f.append(document.createTextNode(t.slice(last)));n.replaceWith(f);
+  }
+}
+let decQ=0;
+new MutationObserver(()=>{if(decQ)return;decQ=requestAnimationFrame(()=>{decQ=0;decorate()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+const spkTap=e=>{const s=e.target.closest&&e.target.closest(".tspk");if(!s)return;e.stopPropagation();e.preventDefault();speak(s.dataset.s,s)};
+document.addEventListener("click",spkTap,true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("tspk"))spkTap(e)},true);
+
 // ===== 홈 화면 =====
 function renderHome(){
   rollDay();
@@ -519,7 +587,9 @@ function renderHome(){
     if(c.b){const b=document.createElement("i");b.className="b";b.style.height=Math.max(3,Math.round(c.b/mx*46))+"px";st.append(b)}
     if(!c.o&&!c.b){const z=document.createElement("i");z.style.cssText="height:2px;background:#eadfcf";st.append(z)}
     const l=document.createElement("span");l.textContent=c.lab;w.append(e,st,l);fc.append(w)});
-  $("homeMsg").textContent=!d.cards.length?"아직 카드가 없어요. 아래 '내 카드 만들기'로 추가해 보세요!":((k.due+newAvail)?"":"지금 공부할 카드가 없어요. 😎 잘했어요!");
+  $("homeMsg").textContent=!d.cards.length?"아직 카드가 없어요. 아래 '내 카드 만들기'로 추가해 보세요!":((k.due+newAvail)?"":(k.nw>0?"오늘 새 카드 "+store.limit+"장을 다 했어요! 더 하고 싶으면 아래 버튼을 눌러요.":"이 단계 카드는 모두 해 봤어요 😎 아래 '전체 학습 순서'에서 다음 단계를 시작해요."));
+  {const cap=(k.due===0&&k.nw>0&&newAvail===0);$("startBtn").textContent=cap?"➕ 새 카드 10장 더 공부":"▶ 공부 시작";$("startBtn").dataset.more=cap?"1":""}
+  renderRoad();
   renderFinBox();renderToday();renderReport(d);
   // 내 카드 목록
   const ml=$("mineList");ml.innerHTML="";$("mineEmpty").classList.toggle("hide",store.my.length>0);
@@ -670,7 +740,9 @@ function finish(){
   const g=store.goal||20,td=ansOn(dayKey());t+="오늘 푼 문제 "+td+"개"+(td>=g?" · 🎯 목표 달성!":" · 목표까지 "+(g-td)+"개")+"\n";
   t+="내일 또 오면 잊어버리기 전에 복습할 수 있어요!";
   $("doneTxt").textContent=t;
-  $("moreBtn").classList.toggle("hide",left===0);
+  nextSt=left===0?STAGES.findIndex(s=>!s.lock&&counts(stageCards(s)).nw>0):-1;
+  $("moreBtn").textContent=left>0?"새 카드 10장 이어서 ▶":(nextSt>=0?"다음 단계로 ▶ "+STAGES[nextSt].n:"");
+  $("moreBtn").classList.toggle("hide",left===0&&nextSt<0);
 }
 
 // ===== 시험 모드 =====
@@ -989,7 +1061,7 @@ $("syncOffBtn").onclick=()=>{const b=$("syncOffBtn");if(b.dataset.s){store.sync=
 $("syncCopy").onclick=async()=>{const url=location.origin+location.pathname+"#p="+PROF+"&s="+store.sync.code;let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
   $("syncSt").textContent=ok?"📋 복사했어요! 카톡 등으로 다른 폰에 보내서 열면 자동으로 연결돼요.":"이 주소를 다른 폰에서 열어 주세요: "+url};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")syncNow(true);else syncNow()});
-$("startBtn").onclick=start;
+$("startBtn").onclick=()=>{if($("startBtn").dataset.more){store.bonus+=10;save()}start()};
 $("mNext").onclick=next;
 $("examBtn").onclick=startExam;$("exNext").onclick=examNext;$("exPrev").onclick=examPrev;
 $("exSubmitTop").onclick=submitExam;$("exRetry").onclick=retryWrong;
@@ -997,7 +1069,7 @@ $("exQuit").onclick=()=>{if($("exQuit").dataset.s){delete $("exQuit").dataset.s;
 $("exHome").onclick=()=>{renderHome();show("home")};
 $("prevBtn").onclick=undo;
 $("optMode").onchange=e=>{store.mode=e.target.value;store.prefAt=Date.now();save()};
-$("moreBtn").onclick=()=>{store.bonus+=10;save();start()};
+$("moreBtn").onclick=()=>{store.bonus+=10;save();if(nextSt>=0)goStage(nextSt);else start()};
 $("homeBtn").onclick=()=>{renderHome();show("home")};
 $("backBtn").onclick=()=>{renderHome();show("home")};
 $("allBtn").onclick=()=>{const d=D(),n=Object.keys(d.units).length;selUnits[d.id]=sel(d.id).size===n?new Set():new Set(Object.keys(d.units).map(Number));renderHome()};
