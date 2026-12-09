@@ -60,17 +60,17 @@
   {
    "id": "0-1",
    "u": 0,
-   "q": "명사 (noun)가 뭐예요?\n(제일 쉬운 설명!)",
-   "a": "🏷️ '이름이 있는 것' = 명사 (noun)\n사람·동물·물건·장소 이름은 전부 명사!\n\n엄마 mom 👩   강아지 dog 🐶\n책 book 📕   학교 school 🏫",
+   "q": "명사 (noun · 나운)가 뭐예요?\n(제일 쉬운 설명!)",
+   "a": "🏷️ '이름이 있는 것' = 명사 (noun · 나운)\n사람·동물·물건·장소 이름은 전부 명사!\n\n엄마 mom 👩   강아지 dog 🐶\n책 book 📕   학교 school 🏫",
    "en": "I have a dog.",
    "ko": "나는 강아지가 있어. (dog = 이름이 있는 것 → 명사)",
    "o": [
     "이름이 있는 것 (사람·동물·물건·장소)",
     "어떤지 꾸며 주는 말",
     "몸으로 하는 행동",
-    "명사 (noun) 대신 쓰는 말"
+    "명사 (noun · 나운) 대신 쓰는 말"
    ],
-   "h": "🏷️ 명사 (noun) = 이름이 있는 것 (사람·동물·물건·장소)",
+   "h": "🏷️ 명사 (noun · 나운) = 이름이 있는 것 (사람·동물·물건·장소)",
    "f": {
     "q": "이름이 있는 것(사람·동물·물건·장소)을 ( ___ ) 라고 해요.",
     "a": "명사",
@@ -93,7 +93,7 @@
   {
    "id": "0-2",
    "u": 0,
-   "q": "이 중에 '명사 (noun)'는?\n\napple  /  run  /  big",
+   "q": "이 중에 '명사 (noun · 나운)'는?\n\napple  /  run  /  big",
    "a": "🍎 apple!\n사과는 '이름이 있는 것'이에요.\nrun(달리다)은 움직임, big(큰)은 모양이에요.",
    "en": "I like apples.",
    "ko": "나는 사과를 좋아해.",
@@ -101,9 +101,9 @@
     "apple",
     "run",
     "big",
-    "셋 다 명사 (noun)예요"
+    "셋 다 명사 (noun · 나운)예요"
    ],
-   "h": "🍎 apple 은 이름이 있는 것 → 명사 (noun)",
+   "h": "🍎 apple 은 이름이 있는 것 → 명사 (noun · 나운)",
    "f": {
     "q": "I like ( ___ ).",
     "t": "사과들 (I like apples.)",
@@ -113,7 +113,7 @@
   {
    "id": "0-3",
    "u": 0,
-   "q": "이 중에 '명사 (noun)'는?\n\nhappy  /  school  /  eat",
+   "q": "이 중에 '명사 (noun · 나운)'는?\n\nhappy  /  school  /  eat",
    "a": "🏫 school!\n학교는 '이름이 있는 장소'예요.",
    "en": "I go to school.",
    "ko": "나는 학교에 가.",
@@ -123,7 +123,7 @@
     "eat",
     "happy와 eat 둘 다"
    ],
-   "h": "🏫 school 은 이름이 있는 장소 → 명사 (noun)",
+   "h": "🏫 school 은 이름이 있는 장소 → 명사 (noun · 나운)",
    "f": {
     "q": "I go to ( ___ ).",
     "t": "학교",
@@ -133,7 +133,7 @@
   {
    "id": "0-4",
    "u": 0,
-   "q": "명사 (noun)의 4가지 종류는?",
+   "q": "명사 (noun · 나운)의 4가지 종류는?",
    "a": "🧑 사람 teacher 선생님\n🐱 동물 cat 고양이\n✏️ 물건 pencil 연필\n🏞️ 장소 park 공원\n\n👉 '사·동·물·장' 으로 외워요!",
    "en": "The cat is in the park.",
    "ko": "고양이가 공원에 있어. (cat, park = 명사)",
@@ -143,7 +143,7 @@
     "동물·기분·날씨·행동",
     "물건·동작·시간·모양"
    ],
-   "h": "🏷️ 명사 (noun)는 '사·동·물·장' (사람·동물·물건·장소)",
+   "h": "🏷️ 명사 (noun · 나운)는 '사·동·물·장' (사람·동물·물건·장소)",
    "f": {
     "q": "명사의 4가지: 사람 · 동물 · ( ___ ) · 장소",
     "a": "물건",
@@ -157,8 +157,8 @@
   {
    "id": "0-5",
    "u": 0,
-   "q": "형용사 (adjective)가 뭐예요?\n(제일 쉬운 설명!)",
-   "a": "🎨 '어떤지 꾸며 주는 말' = 형용사 (adjective)\n우리말 '큰, 작은, 예쁜, 빨간, 행복한' 처럼\n'~한 / ~ㄴ' 으로 끝나요!\n\n이름(명사 (noun)) 앞에 붙어서 '어떤 ○○?' 를 알려 줘요.",
+   "q": "형용사 (adjective · 애젝티브)가 뭐예요?\n(제일 쉬운 설명!)",
+   "a": "🎨 '어떤지 꾸며 주는 말' = 형용사 (adjective · 애젝티브)\n우리말 '큰, 작은, 예쁜, 빨간, 행복한' 처럼\n'~한 / ~ㄴ' 으로 끝나요!\n\n이름(명사 (noun · 나운)) 앞에 붙어서 '어떤 ○○?' 를 알려 줘요.",
    "en": "a big dog",
    "ko": "큰 강아지 (big = 큰 → 형용사)",
    "o": [
@@ -167,7 +167,7 @@
     "몸으로 하는 행동",
     "어디·언제를 알려 주는 말"
    ],
-   "h": "🎨 형용사 (adjective) = '어떤지' 꾸며 주는 말 (큰, 예쁜)",
+   "h": "🎨 형용사 (adjective · 애젝티브) = '어떤지' 꾸며 주는 말 (큰, 예쁜)",
    "f": {
     "q": "어떤지 꾸며 주는 말을 ( ___ ) 라고 해요.",
     "a": "형용사",
@@ -193,8 +193,8 @@
   {
    "id": "0-6",
    "u": 0,
-   "q": "이 중에 '형용사 (adjective)'는?\n\nbig  /  dog  /  run",
-   "a": "🎨 big!\n'큰'으로 바꿔 말할 수 있죠? '~ㄴ'으로 끝나니까 형용사 (adjective)!\ndog(강아지)는 명사 (noun), run(달리다)은 동사 (verb)예요.",
+   "q": "이 중에 '형용사 (adjective · 애젝티브)'는?\n\nbig  /  dog  /  run",
+   "a": "🎨 big!\n'큰'으로 바꿔 말할 수 있죠? '~ㄴ'으로 끝나니까 형용사 (adjective · 애젝티브)!\ndog(강아지)는 명사 (noun · 나운), run(달리다)은 동사 (verb · 벌브)예요.",
    "en": "a big dog",
    "ko": "큰 강아지",
    "o": [
@@ -203,7 +203,7 @@
     "run",
     "dog과 run 둘 다"
    ],
-   "h": "🎨 big = '큰' → 형용사 (adjective)",
+   "h": "🎨 big = '큰' → 형용사 (adjective · 애젝티브)",
    "f": {
     "q": "a ( ___ ) dog",
     "t": "큰 개",
@@ -213,8 +213,8 @@
   {
    "id": "0-7",
    "u": 0,
-   "q": "형용사 (adjective) 찾는 비법은?",
-   "a": "'~한 / ~ㄴ' 으로 바꿔 말해 보기!\nbig → 큰 ✅\npretty → 예쁜 ✅\nred → 빨간 ✅\nhappy → 행복한 ✅\n\ndog → 강아지한? ❌ (이상해요 → 명사 (noun))",
+   "q": "형용사 (adjective · 애젝티브) 찾는 비법은?",
+   "a": "'~한 / ~ㄴ' 으로 바꿔 말해 보기!\nbig → 큰 ✅\npretty → 예쁜 ✅\nred → 빨간 ✅\nhappy → 행복한 ✅\n\ndog → 강아지한? ❌ (이상해요 → 명사 (noun · 나운))",
    "en": "a pretty red flower",
    "ko": "예쁜 빨간 꽃",
    "o": [
@@ -223,7 +223,7 @@
     "맨 뒤 글자가 -s 인지 보기",
     "문장 맨 앞 단어 찾기"
    ],
-   "h": "🎨 '~한 / ~ㄴ' 으로 바꿔지면 형용사 (adjective)!",
+   "h": "🎨 '~한 / ~ㄴ' 으로 바꿔지면 형용사 (adjective · 애젝티브)!",
    "f": {
     "q": "형용사 찾는 비법: 말 끝을 '~( ___ )' 으로 바꿔 보기",
     "a": "~한",
@@ -237,7 +237,7 @@
   {
    "id": "0-8",
    "u": 0,
-   "q": "꼭 외울 형용사 (adjective) 8개!\n(짝꿍 반대말)",
+   "q": "꼭 외울 형용사 (adjective · 애젝티브) 8개!\n(짝꿍 반대말)",
    "a": "big 큰  ↔  small 작은\ntall 키 큰  ↔  short 키 작은\nnew 새로운  ↔  old 오래된\nhappy 행복한  ↔  sad 슬픈",
    "en": "The new bag is small.",
    "ko": "새 가방은 작아.",
@@ -257,17 +257,17 @@
   {
    "id": "0-9",
    "u": 0,
-   "q": "동사 (verb)가 뭐예요?\n(제일 쉬운 설명!)",
-   "a": "🏃 '몸으로 할 수 있는 행동' = 동사 (verb)\n우리말 '먹다, 달리다, 놀다, 자다' 처럼\n'~다' 로 끝나요!\n\neat 먹다   run 달리다\nplay 놀다   sleep 자다",
+   "q": "동사 (verb · 벌브)가 뭐예요?\n(제일 쉬운 설명!)",
+   "a": "🏃 '몸으로 할 수 있는 행동' = 동사 (verb · 벌브)\n우리말 '먹다, 달리다, 놀다, 자다' 처럼\n'~다' 로 끝나요!\n\neat 먹다   run 달리다\nplay 놀다   sleep 자다",
    "en": "I eat rice.",
    "ko": "나는 밥을 먹어. (eat = 먹다 → 동사)",
    "o": [
     "몸으로 할 수 있는 행동 (먹다, 달리다)",
     "이름이 있는 것",
     "어떤지 꾸며 주는 말",
-    "명사 (noun) 대신 쓰는 말"
+    "명사 (noun · 나운) 대신 쓰는 말"
    ],
-   "h": "🏃 동사 (verb) = 몸으로 할 수 있는 행동 (먹다, 달리다)",
+   "h": "🏃 동사 (verb · 벌브) = 몸으로 할 수 있는 행동 (먹다, 달리다)",
    "f": {
     "q": "몸으로 할 수 있는 행동을 나타내는 말은 ( ___ ) 예요.",
     "a": "동사",
@@ -292,8 +292,8 @@
   {
    "id": "0-10",
    "u": 0,
-   "q": "이 중에 '동사 (verb)'는?\n\njump  /  red  /  book",
-   "a": "🏃 jump!\n'점프하다'는 몸으로 할 수 있는 행동이에요.\nred(빨간)는 형용사 (adjective), book(책)은 명사 (noun)!",
+   "q": "이 중에 '동사 (verb · 벌브)'는?\n\njump  /  red  /  book",
+   "a": "🏃 jump!\n'점프하다'는 몸으로 할 수 있는 행동이에요.\nred(빨간)는 형용사 (adjective · 애젝티브), book(책)은 명사 (noun · 나운)!",
    "en": "I can jump.",
    "ko": "나는 점프할 수 있어.",
    "o": [
@@ -302,7 +302,7 @@
     "book",
     "red와 book 둘 다"
    ],
-   "h": "🏃 jump = 점프하다 → 동사 (verb)",
+   "h": "🏃 jump = 점프하다 → 동사 (verb · 벌브)",
    "f": {
     "q": "I can ( ___ ).",
     "t": "점프하다",
@@ -312,17 +312,17 @@
   {
    "id": "0-11",
    "u": 0,
-   "q": "세 친구 한 번에 구별!\n\nI eat a big apple.\n(명사 (noun) · 형용사 (adjective) · 동사 (verb)는?)",
-   "a": "🍎 명사 (noun)(이름) = apple 사과\n🎨 형용사 (adjective)(어떤) = big 큰\n🏃 동사 (verb)(행동) = eat 먹다\n\n(I 는 '나' = 대명사 (pronoun))",
+   "q": "세 친구 한 번에 구별!\n\nI eat a big apple.\n(명사 (noun · 나운) · 형용사 (adjective · 애젝티브) · 동사 (verb · 벌브)는?)",
+   "a": "🍎 명사 (noun · 나운)(이름) = apple 사과\n🎨 형용사 (adjective · 애젝티브)(어떤) = big 큰\n🏃 동사 (verb · 벌브)(행동) = eat 먹다\n\n(I 는 '나' = 대명사 (pronoun · 프로나운))",
    "en": "I eat a big apple.",
    "ko": "나는 큰 사과를 먹어.",
    "o": [
-    "명사 (noun) apple / 형용사 (adjective) big / 동사 (verb) eat",
-    "명사 (noun) big / 형용사 (adjective) apple / 동사 (verb) eat",
-    "명사 (noun) eat / 형용사 (adjective) big / 동사 (verb) apple",
-    "명사 (noun) apple / 형용사 (adjective) eat / 동사 (verb) big"
+    "명사 (noun · 나운) apple / 형용사 (adjective · 애젝티브) big / 동사 (verb · 벌브) eat",
+    "명사 (noun · 나운) big / 형용사 (adjective · 애젝티브) apple / 동사 (verb · 벌브) eat",
+    "명사 (noun · 나운) eat / 형용사 (adjective · 애젝티브) big / 동사 (verb · 벌브) apple",
+    "명사 (noun · 나운) apple / 형용사 (adjective · 애젝티브) eat / 동사 (verb · 벌브) big"
    ],
-   "h": "🍎 apple = 명사 (noun) · 🎨 big = 형용사 (adjective) · 🏃 eat = 동사 (verb)",
+   "h": "🍎 apple = 명사 (noun · 나운) · 🎨 big = 형용사 (adjective · 애젝티브) · 🏃 eat = 동사 (verb · 벌브)",
    "f": {
     "q": "I eat a big apple. 에서 동사는? ( ___ )",
     "t": "동사 찾기",
@@ -333,16 +333,16 @@
    "id": "0-12",
    "u": 0,
    "q": "세 친구 구별 연습!\n\nShe has a red hat.",
-   "a": "🎩 명사 (noun) = hat 모자\n🎨 형용사 (adjective) = red 빨간\n🏃 동사 (verb) = has 가지고 있다\n🙋 대명사 (pronoun) = She 그녀",
+   "a": "🎩 명사 (noun · 나운) = hat 모자\n🎨 형용사 (adjective · 애젝티브) = red 빨간\n🏃 동사 (verb · 벌브) = has 가지고 있다\n🙋 대명사 (pronoun · 프로나운) = She 그녀",
    "en": "She has a red hat.",
    "ko": "그녀는 빨간 모자를 가지고 있어.",
    "o": [
-    "명사 (noun) hat / 형용사 (adjective) red / 동사 (verb) has",
-    "명사 (noun) red / 형용사 (adjective) hat / 동사 (verb) has",
-    "명사 (noun) has / 형용사 (adjective) red / 동사 (verb) hat",
-    "명사 (noun) She / 형용사 (adjective) hat / 동사 (verb) red"
+    "명사 (noun · 나운) hat / 형용사 (adjective · 애젝티브) red / 동사 (verb · 벌브) has",
+    "명사 (noun · 나운) red / 형용사 (adjective · 애젝티브) hat / 동사 (verb · 벌브) has",
+    "명사 (noun · 나운) has / 형용사 (adjective · 애젝티브) red / 동사 (verb · 벌브) hat",
+    "명사 (noun · 나운) She / 형용사 (adjective · 애젝티브) hat / 동사 (verb · 벌브) red"
    ],
-   "h": "🎩 hat = 명사 (noun) · 🎨 red = 형용사 (adjective) · 🏃 has = 동사 (verb)",
+   "h": "🎩 hat = 명사 (noun · 나운) · 🎨 red = 형용사 (adjective · 애젝티브) · 🏃 has = 동사 (verb · 벌브)",
    "f": {
     "q": "She has a red hat. 에서 형용사는? ( ___ )",
     "t": "형용사 찾기",
@@ -352,17 +352,17 @@
   {
    "id": "0-13",
    "u": 0,
-   "q": "대명사 (pronoun)가 뭐예요?",
-   "a": "🙋 '명사 (noun) 대신' 쓰는 말!\n같은 이름을 계속 부르기 귀찮을 때 써요.\nI 나 / you 너 / he 그 / she 그녀\nit 그것 / we 우리 / they 그들",
+   "q": "대명사 (pronoun · 프로나운)가 뭐예요?",
+   "a": "🙋 '명사 (noun · 나운) 대신' 쓰는 말!\n같은 이름을 계속 부르기 귀찮을 때 써요.\nI 나 / you 너 / he 그 / she 그녀\nit 그것 / we 우리 / they 그들",
    "en": "Tom is kind. He is my friend.",
    "ko": "톰은 친절해. 그는 내 친구야. (He = Tom 대신)",
    "o": [
-    "명사 (noun) 대신 쓰는 말 (I, you, he …)",
+    "명사 (noun · 나운) 대신 쓰는 말 (I, you, he …)",
     "이름이 있는 것",
     "어떤지 꾸며 주는 말",
     "'어디?'를 알려 주는 말"
    ],
-   "h": "🙋 대명사 (pronoun) = 명사 (noun) 대신 쓰는 말 (I, you, he)",
+   "h": "🙋 대명사 (pronoun · 프로나운) = 명사 (noun · 나운) 대신 쓰는 말 (I, you, he)",
    "f": {
     "q": "명사 대신 쓰는 말(I, you, he …)은 ( ___ ) 예요.",
     "a": "대명사",
@@ -388,8 +388,8 @@
   {
    "id": "0-14",
    "u": 0,
-   "q": "주어 (subject)가 뭐예요?",
-   "a": "👉 '누가 / 무엇이' 에 해당하는 말.\n문장 맨 앞에 와요. (명사 (noun)나 대명사 (pronoun))",
+   "q": "주어 (subject · 섭직트)가 뭐예요?",
+   "a": "👉 '누가 / 무엇이' 에 해당하는 말.\n문장 맨 앞에 와요. (명사 (noun · 나운)나 대명사 (pronoun · 프로나운))",
    "en": "Tom plays soccer.",
    "ko": "톰이 축구를 해. (누가? → Tom)",
    "o": [
@@ -398,7 +398,7 @@
     "'어떻게' 에 해당하는 말",
     "'언제' 에 해당하는 말"
    ],
-   "h": "👉 주어 (subject) = '누가 / 무엇이'",
+   "h": "👉 주어 (subject · 섭직트) = '누가 / 무엇이'",
    "f": {
     "q": "Tom plays soccer. 에서 주어(누가)는? ( ___ )",
     "t": "주어 찾기",
@@ -420,16 +420,16 @@
    "id": "0-15",
    "u": 0,
    "q": "영어 문장 기본 순서는?",
-   "a": "주어 (subject) → 동사 (verb) → 나머지\n영어는 동사가 '주어 바로 뒤'!\n\n우리말: 나는 사과를 먹어\n영어:   나는 먹어 사과를",
+   "a": "주어 (subject · 섭직트) → 동사 (verb · 벌브) → 나머지\n영어는 동사가 '주어 바로 뒤'!\n\n우리말: 나는 사과를 먹어\n영어:   나는 먹어 사과를",
    "en": "I eat apples.",
    "ko": "나는 사과를 먹어.",
    "o": [
-    "주어 (subject) → 동사 (verb) → 나머지",
-    "동사 (verb) → 주어 (subject) → 나머지",
-    "주어 (subject) → 나머지 → 동사 (verb)",
-    "나머지 → 주어 (subject) → 동사 (verb)"
+    "주어 (subject · 섭직트) → 동사 (verb · 벌브) → 나머지",
+    "동사 (verb · 벌브) → 주어 (subject · 섭직트) → 나머지",
+    "주어 (subject · 섭직트) → 나머지 → 동사 (verb · 벌브)",
+    "나머지 → 주어 (subject · 섭직트) → 동사 (verb · 벌브)"
    ],
-   "h": "영어는 주어 (subject) → 동사 (verb) → 나머지 (동사가 주어 바로 뒤!)",
+   "h": "영어는 주어 (subject · 섭직트) → 동사 (verb · 벌브) → 나머지 (동사가 주어 바로 뒤!)",
    "f": {
     "q": "영어 문장 순서: 주어 → ( ___ ) → 나머지",
     "a": "동사",
@@ -455,17 +455,17 @@
   {
    "id": "0-16",
    "u": 0,
-   "q": "be동사 (be verb)가 뭐예요?",
-   "a": "'~이다 / ~(에) 있다' 를 말하는 특별한 동사 (verb)!\nam, is, are  (과거 (past): was, were)\n\nI → am\nhe · she · it → is\nyou · we · they → are",
+   "q": "be동사 (be verb · 비 벌브)가 뭐예요?",
+   "a": "'~이다 / ~(에) 있다' 를 말하는 특별한 동사 (verb · 벌브)!\nam, is, are  (과거 (past · 패스트): was, were)\n\nI → am\nhe · she · it → is\nyou · we · they → are",
    "en": "I am a student.",
    "ko": "나는 학생이야.",
    "o": [
     "'~이다 / ~(에) 있다' 를 말하는 am·is·are",
-    "행동을 나타내는 모든 동사 (verb)",
-    "질문·부정 (negative)을 도와주는 do·does·did",
+    "행동을 나타내는 모든 동사 (verb · 벌브)",
+    "질문·부정 (negative · 네거티브)을 도와주는 do·does·did",
     "'하나의' 를 뜻하는 a·an"
    ],
-   "h": "be동사 (be verb) = '~이다 / ~에 있다' → am · is · are",
+   "h": "be동사 (be verb · 비 벌브) = '~이다 / ~에 있다' → am · is · are",
    "f": {
     "q": "I ( ___ ) a student.",
     "t": "~이다 (나는)",
@@ -488,17 +488,17 @@
   {
    "id": "0-17",
    "u": 0,
-   "q": "일반동사 (action verb)가 뭐예요?",
-   "a": "be동사 (be verb) 말고\n'행동·느낌'을 말하는 동사 (verb) 전부!\neat, play, like, go, study",
+   "q": "일반동사 (action verb · 액션 벌브)가 뭐예요?",
+   "a": "be동사 (be verb · 비 벌브) 말고\n'행동·느낌'을 말하는 동사 (verb · 벌브) 전부!\neat, play, like, go, study",
    "en": "I like pizza.",
    "ko": "나는 피자를 좋아해.",
    "o": [
-    "be동사 (be verb) 말고 행동·느낌 동사 (verb) (eat, play)",
+    "be동사 (be verb · 비 벌브) 말고 행동·느낌 동사 (verb · 벌브) (eat, play)",
     "am · is · are",
     "do · does · did",
     "a · an · the"
    ],
-   "h": "일반동사 (action verb) = be동사 (be verb)가 아닌 행동·느낌 동사 (verb)",
+   "h": "일반동사 (action verb · 액션 벌브) = be동사 (be verb · 비 벌브)가 아닌 행동·느낌 동사 (verb · 벌브)",
    "f": {
     "q": "I ( ___ ) pizza.",
     "t": "좋아하다",
@@ -523,17 +523,17 @@
   {
    "id": "0-18",
    "u": 0,
-   "q": "동사원형 (base form)이 뭐예요?",
-   "a": "🧸 아무것도 안 붙인 '기본 모양' 동사 (verb).\neat, go, play  ← 원형 ✅\neats, went, playing  ← 원형 ❌\n\ndid / don't 뒤에는 항상 원형!",
+   "q": "동사원형 (base form · 베이스 폼)이 뭐예요?",
+   "a": "🧸 아무것도 안 붙인 '기본 모양' 동사 (verb · 벌브).\neat, go, play  ← 원형 ✅\neats, went, playing  ← 원형 ❌\n\ndid / don't 뒤에는 항상 원형!",
    "en": "Did you eat lunch?",
    "ko": "너 점심 먹었니?",
    "o": [
     "아무것도 안 붙인 기본 모양 (eat, go)",
     "-ing 가 붙은 모양 (eating)",
-    "과거 (past)형 (ate, went)",
+    "과거 (past · 패스트)형 (ate, went)",
     "-s 가 붙은 모양 (eats)"
    ],
-   "h": "🧸 동사원형 (base form) = 아무것도 안 붙인 기본 모양 (eat, go)",
+   "h": "🧸 동사원형 (base form · 베이스 폼) = 아무것도 안 붙인 기본 모양 (eat, go)",
    "f": {
     "q": "Did you ( ___ ) lunch?  (먹다의 동사원형)",
     "t": "동사원형",
@@ -555,17 +555,17 @@
   {
    "id": "0-19",
    "u": 0,
-   "q": "부사 (adverb)가 뭐예요?",
-   "a": "🚀 동사 (verb)를 '어떻게?' 꾸며 주는 말.\n(형용사 (adjective)는 명사 (noun)를, 부사 (adverb)는 동사를 꾸며요)\nfast 빨리 / slowly 천천히 / very 아주",
+   "q": "부사 (adverb · 애드벌브)가 뭐예요?",
+   "a": "🚀 동사 (verb · 벌브)를 '어떻게?' 꾸며 주는 말.\n(형용사 (adjective · 애젝티브)는 명사 (noun · 나운)를, 부사 (adverb · 애드벌브)는 동사를 꾸며요)\nfast 빨리 / slowly 천천히 / very 아주",
    "en": "He runs fast.",
    "ko": "그는 빨리 달려. (어떻게 달려? → 빨리 fast)",
    "o": [
-    "동사 (verb)를 '어떻게?' 꾸며 주는 말 (fast)",
-    "명사 (noun)를 꾸며 주는 말",
+    "동사 (verb · 벌브)를 '어떻게?' 꾸며 주는 말 (fast)",
+    "명사 (noun · 나운)를 꾸며 주는 말",
     "이름이 있는 것",
-    "명사 (noun) 대신 쓰는 말"
+    "명사 (noun · 나운) 대신 쓰는 말"
    ],
-   "h": "🚀 부사 (adverb) = 동사 (verb)를 '어떻게?' 꾸며 주는 말",
+   "h": "🚀 부사 (adverb · 애드벌브) = 동사 (verb · 벌브)를 '어떻게?' 꾸며 주는 말",
    "f": {
     "q": "He runs ( ___ ).",
     "t": "빨리",
@@ -588,17 +588,17 @@
   {
    "id": "0-20",
    "u": 0,
-   "q": "전치사 (preposition)가 뭐예요?",
-   "a": "📍 명사 (noun) 앞에서 '어디? 언제?' 를 알려 주는 말.\nin ~안에 / on ~위에\nat ~에 / under ~아래에",
+   "q": "전치사 (preposition · 프레포지션)가 뭐예요?",
+   "a": "📍 명사 (noun · 나운) 앞에서 '어디? 언제?' 를 알려 주는 말.\nin ~안에 / on ~위에\nat ~에 / under ~아래에",
    "en": "The cat is on the desk.",
    "ko": "고양이가 책상 위에 있어.",
    "o": [
-    "명사 (noun) 앞에서 '어디? 언제?' 를 알려 주는 말 (in, on)",
-    "동사 (verb)를 꾸며 주는 말",
-    "명사 (noun) 대신 쓰는 말",
+    "명사 (noun · 나운) 앞에서 '어디? 언제?' 를 알려 주는 말 (in, on)",
+    "동사 (verb · 벌브)를 꾸며 주는 말",
+    "명사 (noun · 나운) 대신 쓰는 말",
     "'~이다' 를 뜻하는 말"
    ],
-   "h": "📍 전치사 (preposition) = 명사 (noun) 앞에서 '어디? 언제?' (in, on, at)",
+   "h": "📍 전치사 (preposition · 프레포지션) = 명사 (noun · 나운) 앞에서 '어디? 언제?' (in, on, at)",
    "f": {
     "q": "The cat is ( ___ ) the desk.",
     "t": "~위에",
@@ -623,17 +623,17 @@
   {
    "id": "0-21",
    "u": 0,
-   "q": "관사 (article) a, an, the 는?",
-   "a": "명사 (noun) 앞에 붙는 작은 말.\na / an = 하나의 (처음 말할 때)\nthe = 그 (서로 아는 것)",
+   "q": "관사 (article · 아티클) a, an, the 는?",
+   "a": "명사 (noun · 나운) 앞에 붙는 작은 말.\na / an = 하나의 (처음 말할 때)\nthe = 그 (서로 아는 것)",
    "en": "I have a cat. The cat is white.",
    "ko": "나는 고양이가 있어. 그 고양이는 하얘.",
    "o": [
-    "명사 (noun) 앞에 붙는 a, an, the",
-    "동사 (verb) 앞에 붙는 말",
+    "명사 (noun · 나운) 앞에 붙는 a, an, the",
+    "동사 (verb · 벌브) 앞에 붙는 말",
     "문장 끝에 붙는 ? 표",
-    "형용사 (adjective) 뒤에 붙는 -ly"
+    "형용사 (adjective · 애젝티브) 뒤에 붙는 -ly"
    ],
-   "h": "관사 (article) = 명사 (noun) 앞의 a, an, the",
+   "h": "관사 (article · 아티클) = 명사 (noun · 나운) 앞의 a, an, the",
    "f": {
     "q": "I have ( ___ ) cat.",
     "t": "한 마리",
@@ -658,7 +658,7 @@
   {
    "id": "0-22",
    "u": 0,
-   "q": "셀 수 있는 명사 (countable noun)와\n셀 수 없는 명사 (uncountable noun)는?",
+   "q": "셀 수 있는 명사 (countable noun · 카운터블 나운)와\n셀 수 없는 명사 (uncountable noun · 언카운터블 나운)는?",
    "a": "셀 수 있다 → 하나, 둘 센다\n   book 📕 → books\n셀 수 없다 → 못 센다\n   water 💧   milk 🥛",
    "en": "a book, two books / some water",
    "ko": "책 한 권, 두 권 / 약간의 물",
@@ -682,17 +682,17 @@
   {
    "id": "0-23",
    "u": 0,
-   "q": "단수 (singular)와 복수 (plural)는?",
-   "a": "단수 (singular) = 하나 (a book)\n복수 (plural) = 둘 이상, 뒤에 -s (books)",
+   "q": "단수 (singular · 싱귤러)와 복수 (plural · 플루럴)는?",
+   "a": "단수 (singular · 싱귤러) = 하나 (a book)\n복수 (plural · 플루럴) = 둘 이상, 뒤에 -s (books)",
    "en": "a book → two books",
    "ko": "책 한 권 → 책 두 권",
    "o": [
-    "단수 (singular) = 하나, 복수 (plural) = 둘 이상 (-s)",
-    "단수 (singular) = 둘 이상, 복수 (plural) = 하나",
-    "단수 (singular) = 과거 (past), 복수 (plural) = 현재 (present)",
-    "단수 (singular) = 긍정 (affirmative), 복수 (plural) = 부정 (negative)"
+    "단수 (singular · 싱귤러) = 하나, 복수 (plural · 플루럴) = 둘 이상 (-s)",
+    "단수 (singular · 싱귤러) = 둘 이상, 복수 (plural · 플루럴) = 하나",
+    "단수 (singular · 싱귤러) = 과거 (past · 패스트), 복수 (plural · 플루럴) = 현재 (present · 프레젠트)",
+    "단수 (singular · 싱귤러) = 긍정 (affirmative · 어퍼머티브), 복수 (plural · 플루럴) = 부정 (negative · 네거티브)"
    ],
-   "h": "단수 (singular) = 하나 / 복수 (plural) = 둘 이상 (-s)",
+   "h": "단수 (singular · 싱귤러) = 하나 / 복수 (plural · 플루럴) = 둘 이상 (-s)",
    "f": {
     "q": "a book → two ( ___ )",
     "t": "복수(둘 이상)",
@@ -720,17 +720,17 @@
   {
    "id": "0-24",
    "u": 0,
-   "q": "긍정문 (affirmative) · 부정문 (negative) ·\n의문문 (question) · 감탄문 (exclamation)은?",
-   "a": "긍정문 (affirmative) = '그렇다'  I like it.\n부정문 (negative) = '아니다' (not)  I don't like it.\n의문문 (question) = '묻는다' (?)  Do you like it?\n감탄문 (exclamation) = '~구나!' (!)  How cute!",
+   "q": "긍정문 (affirmative · 어퍼머티브) · 부정문 (negative · 네거티브) ·\n의문문 (question · 퀘스천) · 감탄문 (exclamation · 엑스클러메이션)은?",
+   "a": "긍정문 (affirmative · 어퍼머티브) = '그렇다'  I like it.\n부정문 (negative · 네거티브) = '아니다' (not)  I don't like it.\n의문문 (question · 퀘스천) = '묻는다' (?)  Do you like it?\n감탄문 (exclamation · 엑스클러메이션) = '~구나!' (!)  How cute!",
    "en": "Do you like it?\nNo, I don't.",
    "ko": "너 그거 좋아해? 아니, 안 좋아해.",
    "o": [
-    "긍정 (affirmative) '그렇다' / 부정 (negative) not / 의문 (question) ? / 감탄 (exclamation) !",
-    "긍정 (affirmative) ? / 부정 (negative) ! / 의문 (question) not / 감탄 (exclamation) '그렇다'",
-    "긍정 (affirmative) not / 부정 (negative) '그렇다' / 의문 (question) ! / 감탄 (exclamation) ?",
-    "긍정 (affirmative) ! / 부정 (negative) ? / 의문 (question) '그렇다' / 감탄 (exclamation) not"
+    "긍정 (affirmative · 어퍼머티브) '그렇다' / 부정 (negative · 네거티브) not / 의문 (question · 퀘스천) ? / 감탄 (exclamation · 엑스클러메이션) !",
+    "긍정 (affirmative · 어퍼머티브) ? / 부정 (negative · 네거티브) ! / 의문 (question · 퀘스천) not / 감탄 (exclamation · 엑스클러메이션) '그렇다'",
+    "긍정 (affirmative · 어퍼머티브) not / 부정 (negative · 네거티브) '그렇다' / 의문 (question · 퀘스천) ! / 감탄 (exclamation · 엑스클러메이션) ?",
+    "긍정 (affirmative · 어퍼머티브) ! / 부정 (negative · 네거티브) ? / 의문 (question · 퀘스천) '그렇다' / 감탄 (exclamation · 엑스클러메이션) not"
    ],
-   "h": "긍정 (affirmative) '그렇다' · 부정 (negative) not · 의문 (question) ? · 감탄 (exclamation) !",
+   "h": "긍정 (affirmative · 어퍼머티브) '그렇다' · 부정 (negative · 네거티브) not · 의문 (question · 퀘스천) ? · 감탄 (exclamation · 엑스클러메이션) !",
    "f": {
     "q": "I do ( ___ ) like it.",
     "t": "~않다 (부정)",
@@ -740,17 +740,17 @@
   {
    "id": "0-25",
    "u": 0,
-   "q": "현재 (present) · 과거 (past) · 미래 (future)는?",
-   "a": "현재 (present) = 지금·늘 하는 일\n과거 (past) = 이미 끝난 일\n미래 (future) = 앞으로 할 일",
+   "q": "현재 (present · 프레젠트) · 과거 (past · 패스트) · 미래 (future · 퓨처)는?",
+   "a": "현재 (present · 프레젠트) = 지금·늘 하는 일\n과거 (past · 패스트) = 이미 끝난 일\n미래 (future · 퓨처) = 앞으로 할 일",
    "en": "I play. / I played. / I will play.",
    "ko": "나는 놀아. / 놀았어. / 놀 거야.",
    "o": [
-    "현재 (present) = 지금·늘 / 과거 (past) = 끝난 일 / 미래 (future) = 앞으로",
-    "현재 (present) = 끝난 일 / 과거 (past) = 지금 / 미래 (future) = 앞으로",
-    "현재 (present) = 앞으로 / 과거 (past) = 지금 / 미래 (future) = 끝난 일",
-    "현재 (present) = 지금 / 과거 (past) = 앞으로 / 미래 (future) = 끝난 일"
+    "현재 (present · 프레젠트) = 지금·늘 / 과거 (past · 패스트) = 끝난 일 / 미래 (future · 퓨처) = 앞으로",
+    "현재 (present · 프레젠트) = 끝난 일 / 과거 (past · 패스트) = 지금 / 미래 (future · 퓨처) = 앞으로",
+    "현재 (present · 프레젠트) = 앞으로 / 과거 (past · 패스트) = 지금 / 미래 (future · 퓨처) = 끝난 일",
+    "현재 (present · 프레젠트) = 지금 / 과거 (past · 패스트) = 앞으로 / 미래 (future · 퓨처) = 끝난 일"
    ],
-   "h": "현재 (present) = 지금 · 과거 (past) = 끝난 일 · 미래 (future) = 앞으로",
+   "h": "현재 (present · 프레젠트) = 지금 · 과거 (past · 패스트) = 끝난 일 · 미래 (future · 퓨처) = 앞으로",
    "f": {
     "q": "I ( ___ ) play tomorrow.",
     "t": "~할 거예요 (미래)",
@@ -761,16 +761,16 @@
    "id": "0-26",
    "u": 0,
    "q": "do / does / did 는 뭐예요?",
-   "a": "부정문 (negative)·의문문 (question)을 만들 때 도와주는 동사 (verb).\ndo·does = 현재 (present),  did = 과거 (past)\n이 친구 뒤에는 동사원형 (base form)!",
+   "a": "부정문 (negative · 네거티브)·의문문 (question · 퀘스천)을 만들 때 도와주는 동사 (verb · 벌브).\ndo·does = 현재 (present · 프레젠트),  did = 과거 (past · 패스트)\n이 친구 뒤에는 동사원형 (base form · 베이스 폼)!",
    "en": "I don't like it.\nDid you go?",
    "ko": "나는 그걸 안 좋아해. / 너 갔니?",
    "o": [
-    "부정문 (negative)·의문문 (question)을 만들 때 도와주는 동사 (verb)",
-    "'~이다' 를 뜻하는 동사 (verb)",
-    "동사 (verb)를 꾸며 주는 말",
-    "명사 (noun) 앞에 붙는 말"
+    "부정문 (negative · 네거티브)·의문문 (question · 퀘스천)을 만들 때 도와주는 동사 (verb · 벌브)",
+    "'~이다' 를 뜻하는 동사 (verb · 벌브)",
+    "동사 (verb · 벌브)를 꾸며 주는 말",
+    "명사 (noun · 나운) 앞에 붙는 말"
    ],
-   "h": "do · does · did = 부정문 (negative)·의문문 (question) 도우미 (뒤에 동사원형 (base form)!)",
+   "h": "do · does · did = 부정문 (negative · 네거티브)·의문문 (question · 퀘스천) 도우미 (뒤에 동사원형 (base form · 베이스 폼)!)",
    "f": {
     "q": "( ___ ) you go there?  (과거 의문문)",
     "t": "도와주는 동사",
@@ -780,17 +780,17 @@
   {
    "id": "0-27",
    "u": 0,
-   "q": "모음 (vowel)과 자음 (consonant)은?",
-   "a": "모음 (vowel) = a e i o u (아·에·이·오·우)\n자음 (consonant) = 나머지 글자\n\na / an 고를 때 써요!",
+   "q": "모음 (vowel · 바우얼)과 자음 (consonant · 컨서넌트)은?",
+   "a": "모음 (vowel · 바우얼) = a e i o u (아·에·이·오·우)\n자음 (consonant · 컨서넌트) = 나머지 글자\n\na / an 고를 때 써요!",
    "en": "an apple, a dog",
    "ko": "사과 한 개, 개 한 마리",
    "o": [
-    "모음 (vowel) = a e i o u",
-    "모음 (vowel) = b c d f g",
-    "모음 (vowel) = 모든 글자",
-    "모음 (vowel) = s t r n m"
+    "모음 (vowel · 바우얼) = a e i o u",
+    "모음 (vowel · 바우얼) = b c d f g",
+    "모음 (vowel · 바우얼) = 모든 글자",
+    "모음 (vowel · 바우얼) = s t r n m"
    ],
-   "h": "모음 (vowel) = a e i o u (아·에·이·오·우)",
+   "h": "모음 (vowel · 바우얼) = a e i o u (아·에·이·오·우)",
    "f": {
     "q": "( ___ ) apple  (a 일까 an 일까?)",
     "t": "모음 앞",
