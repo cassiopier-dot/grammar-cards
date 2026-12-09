@@ -1086,7 +1086,7 @@ $("addBtn").onclick=()=>{
   $("addMsg").textContent="✅ 추가했어요! 학습 탭의 '✏️ 내 카드' 에서 공부할 수 있어요.";renderHome();
 };
 $("bkMake").onclick=async()=>{
-  const txt=JSON.stringify({v:3,cards:store.cards,my:store.my,limit:store.limit});
+  const txt=JSON.stringify({v:4,prof:PROF,cards:store.cards,my:store.my,myDel:store.myDel||[],log:store.log||{},cnt:store.cnt||{},exams:store.exams||[],known:store.known||{},limit:store.limit});
   $("bk").value=txt;let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
   $("bkMsg").textContent=ok?"✅ 복사했어요. 메모장 등에 붙여 넣어 보관하세요.":"아래 글을 직접 길게 눌러 복사해 보관하세요.";
@@ -1094,8 +1094,10 @@ $("bkMake").onclick=async()=>{
 $("bkRestore").onclick=()=>{
   try{
     const o=JSON.parse($("bk").value);if(!o||!o.cards)throw 0;
-    store.cards=o.cards;store.my=Array.isArray(o.my)?o.my:[];if(o.limit)store.limit=o.limit;save();prep();renderHome();
-    $("bkMsg").textContent="✅ 복원했어요.";
+    // 지금 기록과 합쳐서 복원 (더 최근에 푼 쪽이 이겨요). 예전 백업(v3)도 읽어요.
+    applyState({cards:o.cards,my:Array.isArray(o.my)?o.my:[],myDel:o.myDel||[],log:o.log||{},cnt:o.cnt||{},exams:o.exams||[],known:o.known||{},resetAt:0,prefAt:0,pref:{}});
+    if(o.limit&&!store.limit)store.limit=o.limit;save();prep();renderHome();
+    $("bkMsg").textContent="✅ 복원했어요. ("+PNAME[PROF]+" 기록에 합쳤어요)"+(o.prof&&o.prof!==PROF?" ※ 이 백업은 "+PNAME[o.prof]+" 기록이었어요!":"");
   }catch(e){$("bkMsg").textContent="백업 글이 올바르지 않아요. 처음부터 끝까지 그대로 붙여 넣어 주세요."}
 };
 $("resetBtn").onclick=()=>{
