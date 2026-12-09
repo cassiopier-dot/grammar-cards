@@ -197,7 +197,7 @@ input#syncIn{border:2px solid var(--line);border-radius:12px;padding:10px;font-s
 <div class="wrap">
 
 <section id="home">
-  <header class="hd"><h1>📚 외우기</h1><div class="who" id="who" role="group" aria-label="누가 공부해요?"><button data-p="hj">현준</button><button data-p="sj">성준</button></div><button class="gear" id="gearBtn" aria-label="설정">⚙️</button></header>
+  <header class="hd"><h1>📚 문법</h1><div class="who" id="who" role="group" aria-label="누가 공부해요?"><button data-p="hj">현준</button><button data-p="sj">성준</button></div><button class="gear" id="gearBtn" aria-label="설정">⚙️</button></header>
 
   <div class="pane" id="p-study">
     <div class="decks" id="decks"></div>
@@ -1164,7 +1164,7 @@ $("resetBtn").onclick=()=>{
   const code=m[1].toLowerCase();if(!store.sync||store.sync.code!==code){setTimeout(()=>{setTab("set");tryJoin(code)},400)}}})();
 document.querySelectorAll("#who button").forEach(b=>{b.classList.toggle("on",b.dataset.p===PROF);
   b.onclick=()=>{if(b.dataset.p===PROF)return;rawSave();try{localStorage.setItem("hj-profile",b.dataset.p)}catch(e){}location.reload()}});
-document.title="외우기 · "+PNAME[PROF];
+document.title="문법 · "+PNAME[PROF];
 // ===== 폰에 설치 =====
 let instEv=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("instPwaTx").textContent="버튼을 누르면 바로 설치돼요."});
