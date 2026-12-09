@@ -424,7 +424,7 @@ const PNAME={hj:"현준",sj:"성준"};
 const KEY=PROF==="sj"?"hj-memo-v3-sj":"hj-memo-v3", OLD="hj-grammar-b2-v2";
 
 // ===== 저장소 (카드 기록은 '덱id:카드id' 로 저장 → 카드가 추가돼도 기록 유지) =====
-let store={cards:{},my:[],myDel:[],day:"",newDone:0,bonus:0,limit:10,known:{},log:{},cnt:{},exams:[],deck:"g2",mode:"mc",goal:20,learn:1,typeUp:1,sound:1,prefAt:0,resetAt:0,dev:"",sync:{code:"",at:0}};
+let store={cards:{},my:[],myDel:[],day:"",newDone:0,bonus:0,limit:5,known:{},log:{},cnt:{},exams:[],deck:"g2",mode:"mc",goal:20,learn:1,typeUp:1,sound:1,prefAt:0,resetAt:0,dev:"",sync:{code:"",at:0}};
 try{
   const o=JSON.parse(localStorage.getItem(KEY)||"null");
   if(o&&o.cards)store=Object.assign(store,o);
@@ -435,6 +435,8 @@ try{
   }
 }catch(e){}
 if(!store.dev)store.dev=Math.random().toString(36).slice(2,8);
+// 하루 새 카드 기본값 10→5 (한 번만 적용; 그 뒤 직접 바꾼 값은 유지)
+if(!store.lim5){store.lim5=1;if(store.limit===10){store.limit=5;store.prefAt=Date.now()}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){};if(typeof syncSoon==="function")syncSoon()};
 // 카드 기록 한 곳에서 저장 (t=마지막으로 푼 시각, w=틀린 횟수)
 function setRec(k,s,wrong){const old=store.cards[k];
@@ -1129,7 +1131,7 @@ $("mvBtn").onclick=()=>{
   m.exams=(store.exams||[]).filter(e=>e.at>=cut);
   const n=Object.keys(m.cards).length;
   let o=null;try{o=JSON.parse(localStorage.getItem(OKEY)||"null")}catch(e){}
-  o=Object.assign({cards:{},my:[],myDel:[],day:"",newDone:0,bonus:0,limit:10,known:{},log:{},cnt:{},exams:[],deck:"g2",mode:"mc",goal:20,learn:1,typeUp:1,sound:1,prefAt:0,resetAt:0,dev:store.dev,sync:{code:"",at:0}},o||{});
+  o=Object.assign({cards:{},my:[],myDel:[],day:"",newDone:0,bonus:0,limit:5,known:{},log:{},cnt:{},exams:[],deck:"g2",mode:"mc",goal:20,learn:1,typeUp:1,sound:1,prefAt:0,resetAt:0,dev:store.dev,sync:{code:"",at:0}},o||{});
   const z=hjMerge({cards:o.cards,my:o.my,myDel:o.myDel,log:o.log,cnt:o.cnt,exams:o.exams,known:o.known,resetAt:o.resetAt||0,prefAt:o.prefAt||0},m);
   Object.assign(o,{cards:z.cards,log:z.log,cnt:z.cnt,exams:z.exams,known:z.known});
   try{localStorage.setItem(OKEY,JSON.stringify(o))}catch(e){$("mvMsg").textContent="저장에 실패했어요.";return}
