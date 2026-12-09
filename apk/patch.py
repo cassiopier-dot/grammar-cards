@@ -29,3 +29,19 @@ s2=re.sub(r"versionCode\s+\d+",f"versionCode {RUN}",s)
 s2=re.sub(r'versionName\s+"[^"]*"',f'versionName "1.0.{RUN}"',s2)
 assert s2!=s,"build.gradle patch failed"
 open(g,"w").write(s2);print("versionCode",RUN)
+
+# 고정 서명 키 직접 지정 (빌드 때마다 같은 키로 서명해야 덮어 설치가 돼요)
+s=open(g).read()
+blk='''
+    signingConfigs {
+        debug {
+            storeFile file("../../debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+'''
+assert "android {" in s
+s=s.replace("android {","android {"+blk,1)
+open(g,"w").write(s);print("signingConfig injected")
